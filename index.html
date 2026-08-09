@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuito Turístico de Cocais — Sistema de Gestão</title>
+<style>
+html{-webkit-translate:no}
+.notranslate{}
+:root{
+  --dark:#1F2A17; --mid:#3E5230; --sage:#8FA377; --cream:#F7F4EC; --sand:#EFE9D8;
+  --ocre:#B8781A; --terra:#9C4A2C; --gold:#C9A227; --ink:#23291B; --muted:#6E7560;
+  --line:#DFE4D4; --ok:#2E7D32; --warn:#C9A227; --bad:#B3261E;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--cream);color:var(--ink);font-size:16px;line-height:1.55;padding-bottom:70px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
+
+/* HEADER */
+header{background:var(--dark);color:var(--cream);padding:14px 16px 12px;position:sticky;top:0;z-index:50}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:19px;color:var(--cream)}
+header .sub{font-size:11px;color:var(--sage);letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+.badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:600;white-space:nowrap}
+.badge.coleta{background:var(--gold);color:#2A2205}
+.badge.ctrl{background:var(--terra);color:#FFF4EE}
+
+/* TABS */
+nav{background:var(--mid);overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:62px;z-index:49;
+  white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;color:#C3D0AC;padding:12px 14px;font-size:14px;font-weight:600;
+  cursor:pointer;border-bottom:3px solid transparent;font-family:inherit}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+
+/* ALERTAS */
+#alertas{padding:0 12px;margin-top:12px}
+.alert{border-radius:8px;padding:11px 13px;font-size:13.5px;margin-bottom:8px;display:flex;gap:9px;align-items:flex-start}
+.alert.r{background:#FCE9E7;border-left:4px solid var(--bad);color:#7A1B14}
+.alert.y{background:#FCF5E2;border-left:4px solid var(--warn);color:#6B540A}
+.alert.b{background:#E8EFE2;border-left:4px solid var(--mid);color:#2B3A20}
+.alert.g{background:#E4F0E4;border-left:4px solid #2E7D32;color:#1B4D1F}
+.alert b{display:block}
+.alert-x{margin-left:auto;flex:none;background:rgba(0,0,0,.07);border:0;border-radius:6px;width:30px;height:26px;
+  font-size:13px;cursor:pointer;color:inherit;line-height:1}
+.alert-x small{font-size:9px;opacity:.75}
+.alert-x:hover{background:rgba(0,0,0,.14)}
+/* RISCOS */
+.rk{border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:10px 12px;margin-bottom:9px;background:#fff}
+.rk.alta{border-left-color:var(--bad)} .rk.media{border-left-color:var(--warn)} .rk.baixa{border-left-color:var(--mid)}
+.rk-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.rk-h b{font-size:13.5px}
+.tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
+.tag.alta{background:#FCE9E7;color:#7A1B14} .tag.media{background:#FCF5E2;color:#6B540A}
+.tag.baixa{background:#E8EFE2;color:#2B3A20} .tag.dono{background:#ECEFF1;color:#37474F}
+.rk-m{font-size:12.5px;color:var(--muted);margin-top:4px}
+.rk-m b{color:var(--ink)}
+nav button.alerta-tab{background:#FCF5E2;color:#6B540A;font-weight:700}
+.prm{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:10px;background:#fff}
+.prm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prm .pl{flex:1;min-width:150px;font-size:13px;color:var(--ink)}
+.prm .pv{font-size:19px;font-weight:700;color:var(--deep,#24402E)}
+.st.emp{background:#FCE9E7;color:#7A1B14}
+.pwd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#F1F4EC;border:1px solid var(--line);
+  border-radius:6px;padding:2px 8px;font-size:12.5px;letter-spacing:.02em}
+.bcount{display:inline-block;background:rgba(255,255,255,.35);border-radius:20px;padding:0 6px;margin-left:4px;font-size:11px;font-weight:700}
+.sugexist{background:#FCF5E2;border:1px solid #E4D3A0;border-radius:8px;padding:9px 11px;margin:10px 0;font-size:12.5px;color:#6B540A}
+.sugexist b{display:block;margin-bottom:4px}
+.sugexist .li{padding:4px 0;border-top:1px solid #EADFBF}
+/* ALTERAÇÃO APROVADA — formato padrão */
+.apv{border:1px solid #9CB89C;border-left:4px solid #2E7D32;background:#F2F8F2;border-radius:8px;padding:10px 12px;margin-top:12px}
+.apv-h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#2E7D32;margin-bottom:6px}
+.apv .seq{margin:0}
+.apv-meta{font-size:11px;color:var(--muted);margin-top:6px}
+/* CALENDÁRIO DE TAREFAS */
+.tsk{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:7px;background:#fff}
+.tsk.atras{border-left:4px solid var(--bad);background:#FDF6F5}
+.tsk.concluida{opacity:.62}
+.tsk-d{flex:none;text-align:center;min-width:44px;background:#F1F4EC;border-radius:7px;padding:4px 6px}
+.tsk-d b{display:block;font-size:16px;line-height:1.1}
+.tsk-d span{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tsk-c{flex:1;min-width:0}
+.tsk-t{font-size:13px;font-weight:600;line-height:1.35}
+.tsk-m{font-size:11.5px;color:var(--muted);margin-top:3px}
+.stx{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.stx.pendente{background:#ECEFF1;color:#455A64}
+.stx.andamento{background:#FCF5E2;color:#6B540A}
+.stx.concluida{background:#E4F0E4;color:#1B4D1F}
+.stx.cancelada{background:#FCE9E7;color:#7A1B14}
+.tsk-edit{flex:none;background:none;border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer;font-size:12px}
+.mesh{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);margin:16px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chipstat{font-size:11.5px;background:#F1F4EC;border:1px solid var(--line);border-radius:20px;padding:4px 11px}
+.chipstat b{color:var(--ink)}
+/* STATUS DE TAREFA */
+.stp{font-size:10px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:20px;margin-right:5px}
+.stp.c{background:#E4F0E4;color:#2E7D32}.stp.a{background:#FCF5E2;color:#6B540A}
+.stp.p{background:#ECEFF1;color:#546E7A}.stp.x{background:#FCE9E7;color:#7A1B14}
+.tsk-ed{padding:2px 8px;font-size:12px}
+.tsk-atr{background:#FFF7F6}
+
+/* BLOCOS */
+main{padding:12px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.blk-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 14px 10px;
+  border-bottom:1px solid var(--line);background:var(--sand)}
+.blk-h h3{font-size:17px;color:var(--ink);flex:1}
+.blk-b{padding:13px 14px}
+.blk-b p{margin-bottom:9px;font-size:14.5px}
+.blk-b ul{margin:0 0 9px 18px;font-size:14.5px}
+.blk-b li{margin-bottom:5px}
+.blk-b .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:12px 0 5px;font-weight:700}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #EFEFE6;font-size:14.5px}
+.dl:last-child{border:none}
+.dl b{white-space:nowrap}
+.dl .s{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.tot{background:var(--sand);margin:8px -14px -13px;padding:11px 14px;font-weight:700;display:flex;justify-content:space-between}
+.seq{font-size:14px;line-height:1.9}
+.seq .p{font-weight:700;color:var(--terra)}
+.note{background:#F4F6EE;border-left:3px solid var(--sage);padding:9px 12px;font-size:13.5px;margin-top:10px;border-radius:0 6px 6px 0}
+
+/* BOTOES */
+.btn{border:none;border-radius:7px;padding:9px 13px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.b-sug{background:var(--mid);color:#fff;white-space:nowrap}
+.b-out{background:#fff;border:1.5px solid var(--mid);color:var(--mid)}
+.b-ok{background:var(--ok);color:#fff}
+.b-wait{background:var(--warn);color:#3A2E05}
+.b-no{background:var(--bad);color:#fff}
+.b-full{width:100%;margin-top:8px}
+.cnt{display:inline-block;background:var(--terra);color:#fff;border-radius:11px;padding:1px 7px;font-size:11px;
+  font-weight:700;margin-left:6px;vertical-align:middle}
+.cnt.zero{background:#C3C9B6;color:#4A5240}
+
+/* SUGESTOES */
+.sg{border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-top:9px;background:#FCFCF8}
+.sg.pend{border-left:4px solid var(--warn)}
+.sg.apr{border-left:4px solid var(--ok);background:#F2F8F2}
+.sg.adi{border-left:4px solid #7A8CA8;background:#F4F6F9}
+.sg.rej{border-left:4px solid var(--bad);background:#FAF3F2;opacity:.75}
+.sg .who{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.sg .who b{color:var(--ink)}
+.sg .txt{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px;margin:6px 0;white-space:pre-wrap}
+.sg .just{font-size:13px;color:#4A5240;font-style:italic;margin-bottom:6px}
+.st{display:inline-block;font-size:11px;padding:3px 8px;border-radius:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.st.pend{background:#FCF5E2;color:#6B540A}.st.apr{background:#E3F1E4;color:#1B5E20}
+.st.adi{background:#E8EDF4;color:#2C4260}.st.rej{background:#FBE7E5;color:#7A1B14}
+.votes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.vote{font-size:11.5px;padding:4px 9px;border-radius:14px;background:#EEEFE8;color:var(--muted);font-weight:600}
+.vote.a{background:#E3F1E4;color:#1B5E20}.vote.d{background:#E8EDF4;color:#2C4260}.vote.r{background:#FBE7E5;color:#7A1B14}
+.acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:88px;font-size:12.5px;padding:8px 6px}
+.impact{background:#FFF8E8;border:1px dashed var(--ocre);border-radius:7px;padding:10px;margin-top:9px;font-size:13px}
+.impact b{color:var(--ocre)}
+
+/* PARAMS */
+.pgrid{display:grid;grid-template-columns:1fr;gap:9px}
+nav button.alerta-tab{background:#FCF5E2;color:#6B540A;font-weight:700}
+.prm{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.prm .pl{font-size:13px;color:var(--muted);display:block}
+.prm .pv{font-size:19px;font-weight:700;font-family:Georgia,serif;color:var(--terra)}
+.prm .btn{margin-top:6px;padding:5px 10px;font-size:12px}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(20,25,15,.62);display:none;z-index:100;
+  align-items:flex-end;justify-content:center;padding:0}
+.ov.on{display:flex}
+.mo{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:14px 14px 0 0;padding:18px 16px 26px}
+.mo h3{font-size:19px;margin-bottom:4px}
+.mo .mh{font-size:13px;color:var(--muted);margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--ink)}
+input,textarea,select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:11px;font-size:16px;
+  font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mid)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.mrow{display:flex;gap:8px;margin-top:16px}
+.mrow .btn{flex:1;padding:13px}
+
+/* RODAPE */
+.foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+  padding:9px 12px;display:flex;gap:8px;z-index:48}
+.foot .btn{flex:1;font-size:13px;padding:11px 6px}
+
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px}
+.pill{display:inline-block;background:var(--sand);border-radius:6px;padding:2px 8px;font-size:12.5px;margin:2px 3px 2px 0}
+.warnbox{background:#FCF5E2;border:1px solid var(--warn);border-radius:8px;padding:11px 13px;font-size:13.5px;margin-bottom:12px}
+
+@media(min-width:640px){
+  .pgrid{grid-template-columns:1fr 1fr}
+  .ov{align-items:center;padding:20px}
+  .mo{border-radius:14px}
+}
+
+/* IMPRESSAO */
+@media print{
+  header,nav,.foot,.b-sug,.acts,#alertas,.no-print,.prm .btn{display:none!important}
+  body{background:#fff;padding:0;font-size:11pt}
+  .blk{break-inside:avoid;border:none;border-bottom:1px solid #ccc;border-radius:0;margin-bottom:10px}
+  .blk-h{background:none;padding:8px 0 4px}
+  .blk-b{padding:0 0 8px}
+  .sg{display:none}
+  .sg.apr{display:block;border:none;background:none;padding:6px 0}
+  .print-head{display:block!important;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #333}
+  main{padding:0}
+}
+.print-head{display:none}
+</style>
+</head>
+<body>
+
+<div class="print-head">
+  <h2 style="font-size:20pt">Circuito Turístico de Cocais</h2>
+  <div style="font-size:10pt;color:#555">Distrito de Cocais · Barão de Cocais · MG — <span id="phVer">Versão 3</span> — <span id="phData"></span></div>
+</div>
+
+<header>
+  <div class="hrow">
+    <div>
+      <h1>Circuito de Cocais</h1>
+      <div class="sub">Sistema de Gestão do Projeto</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="badge coleta" id="modeBadge">Modo Coleta</span>
+      <button class="btn b-out no-print" id="btnEu" onclick="abrirLogin()" style="white-space:nowrap">Entrar</button>
+    </div>
+  </div>
+</header>
+
+<nav id="nav"></nav>
+<div id="alertas"></div>
+<main id="main"></main>
+
+<div class="foot no-print">
+  <button class="btn b-out" onclick="gerarPDF()">📄 PDF desta aba</button>
+  <button class="btn b-out" onclick="gerarPDFGeral()">📕 PDF geral</button>
+  <button class="btn b-sug" onclick="abrirAdmin()">⚙️</button>
+</div>
+
+<div class="ov" id="ov"><div class="mo" id="mo"></div></div>
+
+<script>
+/* =====================================================================
+   ⚠️  FIREBASE — PREENCHER DEPOIS
+   Cole aqui a configuração do seu projeto Firebase.
+   Enquanto estiver em branco, o sistema funciona salvando no próprio
+   navegador (modo local) — serve para testar, mas NÃO compartilha
+   as sugestões entre as pessoas.
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBVL3AoGZRfBErlE11fLlDtx4oPYsD-pSg",
+  authDomain: "circuito-cocais.firebaseapp.com",
+  projectId: "circuito-cocais",
+  storageBucket: "circuito-cocais.firebasestorage.app",
+  messagingSenderId: "291105222851",
+  appId: "1:291105222851:web:d91e4d9646f231ec8eb276"
+};
+/* ===================================================================== */
+
+const FUNDADORES_BASE = [
+  {id:"deivisson", nome:"Deivisson Santos", rep:"Pousada das Cores",       senha:"deivisson2026"},
+  {id:"marciane",  nome:"Marciane",         rep:"Fazenda da Pedra Pintada", senha:"marciane2026"},
+  {id:"bruno",     nome:"Bruno Quintão",    rep:"Bistrô Quintão",           senha:"bruno2026"}
+];
+/* Colaboradores em avaliação. status: "avaliacao" | "fundador" | "colaborador" */
+let COLABORADORES = [
+  {id:"denisia", nome:"Denisia", rep:"a definir", senha:"denisia2026", status:"avaliacao"},
+  {id:"rodrigo", nome:"Rodrigo", rep:"a definir", senha:"rodrigo2026", status:"avaliacao"}
+];
+/* Quem vota: fundadores base + colaboradores já promovidos e CONFIRMADOS no sistema */
+function FUND(){ return FUNDADORES_BASE.concat(COLABORADORES.filter(c=>c.status==="fundador")).concat(EXTRAS.filter(e=>e.papel==="fundador")); }
+function TODOS(){ return FUNDADORES_BASE.concat(COLABORADORES).concat(EXTRAS); }
+function achaPessoa(id){ return TODOS().find(x=>x.id===id); }
+/* Decisões sobre colaboradores: {denisia:{votos:{fid:{d,just,quando}}, confirmado:bool}} */
+let DECISOES = {};
+/* Coordenador do sistema — acumula o papel de fundador */
+const COORD_ID = "deivisson";
+/* Senhas alteradas pelo usuário: {id: novaSenha}. Sobrepõem a senha do código. */
+let SENHAS = {};
+/* Pessoas acrescentadas pelo coordenador */
+let EXTRAS = [];
+/* Senha efetiva de uma pessoa */
+function senhaDe(p){ return p ? (SENHAS[p.id] || p.senha) : ""; }
+function ehCoordenador(){ return !!EU && EU.id === COORD_ID; }
+
+/* ============ CALENDÁRIO DINÂMICO DE TAREFAS ============ */
+const TAREFAS_SEED = [
+ {id:"t01",t:"Levantar contatos dos parceiros sem retorno (Luana, Felipe, Daniel, Jade, Teobaldo)",resp:"Coordenação",data:"2026-08-12",local:"",como:"Pedir no grupo do WhatsApp",status:"pendente"},
+ {id:"t02",t:"Montar a ficha técnica em branco — modelo padrão",resp:"Coordenação",data:"2026-08-12",local:"",como:"",status:"pendente"},
+ {id:"t03",t:"Enviar a ficha técnica aos parceiros confirmados",resp:"Coordenação",data:"2026-08-14",local:"",como:"",status:"pendente"},
+ {id:"t04",t:"Briefing de identidade visual, logo e slogan",resp:"Coordenação / Marta",data:"2026-08-14",local:"",como:"",status:"pendente"},
+ {id:"t05",t:"Entender a participação do CTCS",resp:"Coordenação / Mônica",data:"2026-08-14",local:"",como:"",status:"pendente"},
+ {id:"t06",t:"Recolher e consolidar as fichas técnicas",resp:"Coordenação",data:"2026-08-19",local:"",como:"",status:"pendente"},
+ {id:"t07",t:"Alinhar a guiagem na Pedra Pintada com o proprietário",resp:"Marciane",data:"2026-08-19",local:"Fazenda da Pedra Pintada",como:"",status:"pendente"},
+ {id:"t08",t:"Confirmar restrição de consumo de alimentos na trilha",resp:"Marciane",data:"2026-08-19",local:"Fazenda da Pedra Pintada",como:"",status:"pendente"},
+ {id:"t09",t:"Fechar a tabela de tarifas com cada parceiro",resp:"Coordenação",data:"2026-08-21",local:"",como:"",status:"pendente"},
+ {id:"t10",t:"Levantar valor de locação de van — Circuitos 1 e 2",resp:"Coordenação",data:"2026-08-21",local:"",como:"",status:"pendente"},
+ {id:"t11",t:"Primeiro contato com o programa Corredores e Rotas (Vale)",resp:"Prefeitura / Turismo",data:"2026-08-21",local:"",como:"",status:"pendente"},
+ {id:"t12",t:"Contato com @descubra_barao — integração de conteúdo",resp:"Prefeitura / Turismo",data:"2026-08-21",local:"",como:"",status:"pendente"},
+ {id:"t13",t:"Solicitar a Denise a descrição das experiências de bem-estar",resp:"Coordenação / Denise",data:"2026-08-21",local:"",como:"",status:"pendente"},
+ {id:"t14",t:"Redigir o critério de participação — uma página",resp:"Coordenação",data:"2026-08-26",local:"",como:"Linguagem simples",status:"pendente"},
+ {id:"t15",t:"Levantar datas dos eventos esportivos da região",resp:"Felipe (corrida) / Daniel (ciclismo)",data:"2026-08-26",local:"",como:"",status:"pendente"},
+ {id:"t16",t:"Fechar versão final do documento e da apresentação",resp:"Coordenação",data:"2026-08-27",local:"",como:"",status:"pendente"},
+ {id:"t17",t:"Confirmar presença dos parceiros na reunião",resp:"Coordenação",data:"2026-08-27",local:"",como:"",status:"pendente"},
+ {id:"t18",t:"Primeira proposta de logo e identidade visual",resp:"Marta",data:"2026-08-28",local:"",como:"",status:"pendente"},
+ {id:"t19",t:"Reunião do grupo — cinco decisões em ata",resp:"Grupo",data:"2026-08-29",local:"a definir",como:"Ver bloco das cinco decisões",status:"pendente"},
+ {id:"t20",t:"Teste inaugural dos quatro circuitos",resp:"Coordenação + grupo",data:"2026-09-12",local:"Circuitos 1 a 4",como:"Percorrer pessoalmente cada serviço",status:"pendente"},
+ {id:"t21",t:"Ajustar roteiros conforme o teste inaugural",resp:"Coordenação",data:"2026-09-19",local:"",como:"",status:"pendente"},
+ {id:"t22",t:"Contratação dos guias credenciados Cadastur",resp:"Coordenação",data:"2026-09-25",local:"",como:"",status:"pendente"},
+ {id:"t23",t:"Fechar logo, identidade visual e slogan",resp:"Marta",data:"2026-09-25",local:"",como:"",status:"pendente"},
+ {id:"t24",t:"Criar Instagram e site do circuito",resp:"a definir",data:"2026-09-25",local:"",como:"Pacotes + menu individual",status:"pendente"},
+ {id:"t25",t:"Inscrição no Cria.Forma (Secult-MG)",resp:"Prefeitura / Turismo",data:"2026-09-25",local:"",como:"Cursos gratuitos",status:"pendente"},
+ {id:"t26",t:"Protocolo formal no Corredores e Rotas",resp:"Prefeitura / Turismo",data:"2026-09-25",local:"",como:"",status:"pendente"},
+ {id:"t27",t:"Candidatura à Rota Gastronômica (app Estrada Real)",resp:"Coordenação",data:"2026-09-25",local:"",como:"Circuito 2",status:"pendente"},
+ {id:"t28",t:"Definir estrutura de visitação do pôr do sol na Serra do Garimpo",resp:"a definir",data:"2026-09-25",local:"Serra do Garimpo",como:"Acesso, horário e capacidade",status:"pendente"},
+ {id:"t29",t:"Estruturar o passeio a cavalo saindo da pousada",resp:"Pousada das Cores",data:"2026-09-25",local:"Pousada das Cores",como:"",status:"pendente"},
+ {id:"t30",t:"Operação-piloto com grupos reais",resp:"Coordenação",data:"2026-10-10",local:"Circuitos 1 a 4",como:"Grupos pequenos",status:"pendente"},
+ {id:"t31",t:"Padrão de horário e atendimento acordado",resp:"Parceiros",data:"2026-10-10",local:"",como:"",status:"pendente"},
+ {id:"t32",t:"Produzir material impresso — mapa e passaporte",resp:"Marta / Coordenação",data:"2026-10-10",local:"",como:"",status:"pendente"},
+ {id:"t33",t:"Projeto executivo de sinalização e ponto de apoio",resp:"Arquitetura",data:"2026-10-24",local:"",como:"Com orçamento",status:"pendente"},
+ {id:"t34",t:"Primeira avaliação de resultados do piloto",resp:"Grupo",data:"2026-10-24",local:"",como:"",status:"pendente"},
+ {id:"t35",t:"FAM Tour com agências e operadoras",resp:"Coordenação",data:"2026-11-07",local:"Circuito completo",como:"Viver a experiência antes de vender",status:"pendente"},
+ {id:"t36",t:"Evento de abertura com imprensa regional",resp:"Grupo",data:"2026-11-14",local:"",como:"",status:"pendente"},
+ {id:"t37",t:"Apresentação do circuito às operadoras",resp:"Coordenação",data:"2026-11-21",local:"",como:"",status:"pendente"},
+ {id:"t38",t:"Montar oferta para os eventos esportivos do calendário",resp:"Coordenação",data:"2026-11-21",local:"",como:"Depende das datas (t15)",status:"pendente"},
+ {id:"t39",t:"Definição da etapa seguinte e metas para 2027",resp:"Grupo",data:"2026-11-30",local:"",como:"",status:"pendente"},
+ {id:"t40",t:"Consultar contador: estrutura de recebimento e repasse (CNPJ próprio, pousada ou split)",resp:"Deivisson Santos",data:"2026-08-10",local:"",como:"Levar as 4 opções da aba Modelo de Negócio",status:"pendente"},
+ {id:"t41",t:"Levantar custo e prazo de abertura de CNPJ de agência + Cadastur",resp:"Bruno Quintão",data:"2026-08-10",local:"",como:"CNAE 7911-2/00 · Cadastur é gratuito",status:"pendente"},
+ {id:"t42",t:"Briefing de marketing: público-alvo e mensagem por circuito",resp:"Coordenação / Marta",data:"2026-08-17",local:"",como:"BH + cidades do trem · casais 30-55 · ecoturismo e fé",status:"pendente"},
+ {id:"t43",t:"Calendário de conteúdo do Instagram — primeiras 4 semanas",resp:"Marta",data:"2026-08-24",local:"",como:"3 posts/semana · bastidores, produtores, patrimônio",status:"pendente"},
+ {id:"t44",t:"Iniciar abertura da estrutura de recebimento aprovada na reunião",resp:"Deivisson Santos",data:"2026-09-04",local:"",como:"Conforme decisão 6 da reunião de 29/ago",status:"pendente"},
+ {id:"t45",t:"Produzir fotos e vídeos no teste inaugural — banco de mídia",resp:"Marta / Coordenação",data:"2026-09-12",local:"Circuitos 1 a 4",como:"Material bruto para site, Instagram e anúncios",status:"pendente"},
+ {id:"t46",t:"Criar contas Google Ads e Meta Business (Facebook/Instagram)",resp:"a definir",data:"2026-09-18",local:"",como:"Vincular ao CNPJ e ao site",status:"pendente"},
+ {id:"t47",t:"Campanha-teste de tráfego com microorçamento para o piloto",resp:"a definir",data:"2026-10-02",local:"",como:"R$ 10-15/dia · Meta Ads · raio BH e vale do aço",status:"pendente"},
+ {id:"t48",t:"Formalizar apoio de divulgação: prefeitura, @descubra_barao e CTCS",resp:"Prefeitura / Turismo",data:"2026-10-09",local:"",como:"Repost oficial + agenda conjunta",status:"pendente"},
+ {id:"t49",t:"Mapear empresas e órgãos locais para divulgação conjunta",resp:"Bruno Quintão",data:"2026-10-23",local:"",como:"Comércio, Vale, Sicoob, sindicatos, paróquias",status:"pendente"},
+ {id:"t50",t:"Definir orçamento de lançamento: Google Ads + Meta",resp:"Grupo",data:"2026-10-30",local:"",como:"Sugerido R$ 600-900/mês nos 3 primeiros meses",status:"pendente"},
+ {id:"t51",t:"Ligar campanhas de lançamento (Google Ads + Meta)",resp:"a definir",data:"2026-11-06",local:"",como:"Busca: 'circuito turístico MG', 'cachoeira perto de BH' · Social: vídeo do teste",status:"pendente"},
+ {id:"t52",t:"Release à imprensa regional junto do evento de abertura",resp:"Coordenação",data:"2026-11-13",local:"",como:"Jornais e rádios do vale do aço + BH",status:"pendente"}
+];
+let TAREFAS = TAREFAS_SEED.map(x=>({...x, hist:[]}));
+/* Mescla tarefas salvas com novas do seed (ids ausentes entram) */
+function mesclaSeed(salvas){
+  const ids = new Set(salvas.map(t=>t.id));
+  return salvas.concat(TAREFAS_SEED.filter(t=>!ids.has(t.id)).map(x=>({...x, hist:[]})));
+}
+function migraTarefas(arr){
+  return arr.map(x=>({
+    id: x.id || "t"+Math.random().toString(36).slice(2,8),
+    t: x.t || x.acao || "(sem título)",
+    resp: x.resp || "a definir",
+    data: x.data || "2026-09-30",
+    local: x.local || x.onde || "",
+    como: x.como || "",
+    status: x.status || "pendente",
+    hist: Array.isArray(x.hist) ? x.hist : []
+  }));
+}
+
+
+/* Alertas descartados: {chaveAlerta: nCliques} */
+let DESCARTES = {};
+/* Quem está usando o sistema agora. null = visitante (pode sugerir, não vota) */
+let EU = null;
+let ALERTAS_N = 0;
+
+/* ---------- PARÂMETROS: a fonte única dos números ---------- */
+const P_DEF = {
+  entradas:50, produtores:80, bares:95, hospedagem:300,
+  fase1:60, fase2:150, fase3:300,
+  fundoPct:7, margemPct:20, precoTabela:395,
+  taxaFixaLocal:7, regraTaxa:"menor",
+  guiaDia:450, guiaMin:300, guiaMax:500,
+  vanMin:800, vanMax:900, grupoMin:8, grupoMax:13,
+  prov810:115, prov1113:85,
+  cdTransporte:100, cdAlmoco:45, cdKit:37,
+  c3Fixo:30, c3Guia:300,
+  diariaCasal:299, diariaInd:200, diariaTri:350,
+  suites:26, porSuite:3,
+  kitMin:35, kitMax:40,
+  pPedra:20, pCachoeiras:20, pMuseu:10,
+  pCachacaria:21, pLaticinios:15, pAroeira:13, pValeLua:13, pOuroFino:10, pBarApoio:8
+};
+let P = {...P_DEF};
+
+/* ---------- MOTOR DE CÁLCULO ---------- */
+const br = n => "R$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});
+const br2 = n => "R$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const mil = n => n>=1000000 ? "R$ "+(n/1000000).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi"
+                            : "R$ "+Math.round(n/1000)+" mil";
+function C(){
+  const g = P.entradas + P.produtores + P.bares + P.hospedagem;      // gasto por visitante
+  const cap = P.suites * P.porSuite;
+  const cdBase = P.entradas + P.cdTransporte + P.cdAlmoco + P.cdKit; // custo direto sem guia
+  const f = P.fundoPct/100, m = P.margemPct/100;
+  const dia = n => { const cd = cdBase + P.guiaDia/n; const fu = cd*f; const mg = (cd+fu)*m;
+                     return {n, cd, fu, mg, net: cd+fu+mg}; };
+  const c3 = n => { const cd = P.c3Fixo + P.c3Guia/n; const fu = cd*f; const mg = (cd+fu)*m;
+                    const net = cd+fu+mg; return {n, cd, net, paga: Math.ceil(net/1)+ (Math.ceil(net)%1===0?0:0)}; };
+  const fase = v => ({v, mes: v*g, ano: v*g*12});
+  const anoVis = v => v*12;
+  const parc = (valor, v, ret) => valor * anoVis(v) * (ret ? (1-f) : 1);
+  const v2 = P.fase2;
+  const parceiros = [
+    ["Bares e bistrôs (3 casas)", parc(P.bares, v2, false)],
+    ["Cachaçaria",                parc(P.pCachacaria, v2, true)],
+    ["Fazenda da Pedra Pintada",  parc(P.pPedra, v2, true)],
+    ["Queda do Véu + Cach. do Leão", parc(P.pCachoeiras, v2, true)],
+    ["Laticínios Cocais",         parc(P.pLaticinios, v2, true)],
+    ["Aroeira Apicultores",       parc(P.pAroeira, v2, true)],
+    ["Vale da Lua",               parc(P.pValeLua, v2, true)],
+    ["Museu Fernando Toco",       parc(P.pMuseu, v2, true)],
+    ["Sítio Ouro Fino",           parc(P.pOuroFino, v2, true)],
+    ["Bar de apoio (cachoeiras)", parc(P.pBarApoio, v2, true)]
+  ];
+  const subParc = parceiros.reduce((s,x)=>s+x[1],0);
+  const hosp = parc(P.hospedagem, v2, false);
+  const fundoAno = (P.entradas+P.produtores) * anoVis(v2) * f;
+  const margemPessoa = dia(10).mg;
+  const retorno = v => ({mes: v*margemPessoa, ano: v*margemPessoa*12, cada: v*margemPessoa*12/FUND().length});
+  return {g, cap, dia, c3, fase, parceiros, subParc, hosp, fundoAno, total: g*anoVis(v2), retorno, margemPessoa};
+}
+
+/* ---------- ABAS ---------- */
+const ABAS = [
+  {id:"visao",   nome:"Visão Geral"},
+  {id:"alertas", nome:"⚠ Alertas"},
+  {id:"circ",    nome:"Circuitos"},
+  {id:"num",     nome:"Números"},
+  {id:"oper",    nome:"Operação"},
+  {id:"neg",     nome:"Modelo de Negócio"},
+  {id:"venda",   nome:"Vendas e Marca"},
+  {id:"crono",   nome:"Cronograma"},
+  {id:"risco",   nome:"Riscos e Impactos"},
+  {id:"pend",    nome:"Pendências"},
+  {id:"param",   nome:"⚙ Parâmetros"},
+  {id:"reg",     nome:"Registro"},
+  {id:"gente",   nome:"Pessoas"}   /* rótulo ajustado no render */
+];
+let abaAtual = "visao";
+let sugestoes = [];
+let VERSAO = 3;
+let MODO = "coleta";
+let usaFirebase = false;
+let db = null;
+
+
+
+/* ============ CRONOGRAMA DINÂMICO ============
+   Tarefas editáveis: quem, quando, onde, como, status.
+   Persistem junto com o restante (local + Firebase).            */
+
+/* ============ REGISTRO DE RISCOS (PMBOK) ============ */
+const RISCOS = [
+ {id:"R1", n:"Fundo insuficiente na fase inicial", p:"Alta", i:"Alto", cat:"Financeiro", dono:"Deivisson Santos",
+  d:"Na Fase 1 o volume de visitantes é baixo, e a retenção arrecada pouco. Os custos de implementação e divulgação, porém, acontecem todos no começo.",
+  m:"Aporte inicial dos fundadores previsto e acordado por escrito; priorizar saídas com grupo cheio; adiar despesas não essenciais até a Fase 2."},
+ {id:"R2", n:"Duas vans necessárias no mesmo dia", p:"Alta", i:"Médio", cat:"Operacional", dono:"Deivisson Santos",
+  d:"A demanda se concentra no fim de semana. Se dois circuitos saírem no mesmo sábado, a van da pousada só atende um — o outro exige locação, mesmo com grupo pequeno.",
+  m:"Provisão de transporte já embutida no preço pelo cenário mais caro; escalonar horários de saída; contrato de reserva com o locador."},
+ {id:"R3", n:"Conflito de guiagem na Pedra Pintada", p:"Média", i:"Alto", cat:"Parceiros", dono:"Marciane",
+  d:"A visitação hoje é conduzida pelos próprios proprietários da fazenda. Não está definido como isso convive com o guia credenciado contratado pelo circuito.",
+  m:"Alinhamento formal antes do teste inaugural: definir se o proprietário mantém a fala técnica sobre as pinturas e o guia conduz o restante."},
+ {id:"R4", n:"Ausência de sinal de celular na Pedra Pintada", p:"Alta", i:"Alto", cat:"Segurança", dono:"Marciane",
+  d:"Não há cobertura de celular no sítio arqueológico. Em caso de acidente ou mal-estar, não há como acionar socorro pelo meio usual.",
+  m:"Rádio comunicador já adquirido; ponto de internet no local; protocolo de emergência escrito, apoiado no pronto atendimento e ambulância de Cocais."},
+ {id:"R5", n:"Dependência de um único ativo de hospedagem", p:"Média", i:"Alto", cat:"Estratégico", dono:"Deivisson Santos",
+  d:"Toda a hospedagem do circuito depende da Pousada das Cores. Qualquer indisponibilidade (obra, lotação, imprevisto) trava o produto inteiro.",
+  m:"Mapear hospedagem alternativa no distrito e no entorno como retaguarda, mesmo que informal, antes da Fase 3."},
+ {id:"R6", n:"Turista decepcionado por parceiro não qualificado", p:"Média", i:"Alto", cat:"Qualidade", dono:"Bruno Quintão",
+  d:"O visitante avalia o circuito inteiro pela pior parada. Um parceiro que não cumpre horário ou padrão contamina a reputação de todos.",
+  m:"Ficha técnica obrigatória por serviço; teste inaugural conduzido pelos próprios fundadores; critério de participação por escrito, com regra de saída."},
+ {id:"R7", n:"Percepção de favorecimento dos fundadores", p:"Média", i:"Alto", cat:"Governança", dono:"Deivisson Santos",
+  d:"Os três fundadores também são parceiros que recebem do circuito. Se um parceiro descobrir isso sem que tenha sido dito antes, vira desconfiança e racha o grupo.",
+  m:"Regra de transparência publicada no critério de participação; tabela de tarifas e prestação de contas do fundo abertas a todos os participantes."},
+ {id:"R8", n:"Sistema não colaborativo (Firebase não configurado)", p:"Alta", i:"Alto", cat:"Ferramenta", dono:"Deivisson Santos",
+  d:"Sem Firebase, cada pessoa vê apenas as próprias sugestões no aparelho dela. O sistema aparenta funcionar, mas não consolida nada.",
+  m:"Configurar o Firebase antes de enviar o link ao grupo. Enquanto isso, o alerta permanente avisa a limitação."},
+ {id:"R9", n:"Senhas visíveis no código do sistema", p:"Alta", i:"Médio", cat:"Ferramenta", dono:"Deivisson Santos",
+  d:"As senhas dos fundadores estão escritas no código da página e podem ser lidas por qualquer pessoa com o link. É possível votar no lugar de outro.",
+  m:"Migrar para autenticação real, ou tratar explicitamente como assinatura de boa-fé entre pessoas conhecidas — nunca como controle de acesso."},
+ {id:"R10", n:"Sazonalidade das cachoeiras", p:"Alta", i:"Médio", cat:"Comercial", dono:"Bruno Quintão",
+  d:"No período seco o volume de água cai e o principal atrativo do Circuito 1 perde força. Vender cachoeira o ano todo gera expectativa frustrada.",
+  m:"Girar a vitrine conforme a estação: reforçar Circuitos 2 e 3 na seca; comunicar a sazonalidade com honestidade na venda."},
+ {id:"R11", n:"Preço acima da disposição a pagar do público regional", p:"Média", i:"Médio", cat:"Comercial", dono:"Bruno Quintão",
+  d:"O preço de referência fica na faixa alta do mercado de bate-voltas. Se o público for majoritariamente regional, pode haver resistência.",
+  m:"Circuito 3 a pé como porta de entrada acessível; testar preço no piloto antes de fixar; ajustar via painel de parâmetros conforme resposta real."},
+ {id:"R12", n:"Datas dos eventos esportivos não confirmadas", p:"Média", i:"Baixo", cat:"Cronograma", dono:"Coordenação",
+  d:"A oferta para os eventos de montanha depende de um calendário ainda não recebido, o que impede montar e vender pacotes com antecedência.",
+  m:"Levantamento atribuído no cronograma a Felipe (corrida) e Daniel (ciclismo), com prazo em 26/ago."},
+ {id:"R13", n:"Estrutura fiscal de recebimento indefinida", p:"Alta", i:"Alto", cat:"Financeiro", dono:"Deivisson Santos",
+  d:"Vender pacote por valor único sem estrutura de recebimento definida faz um só CNPJ pagar imposto sobre o valor cheio antes de repassar aos parceiros — corroendo a margem e criando passivo fiscal.",
+  m:"Consulta ao contador em 10/ago com as 4 opções mapeadas; decisão formal na reunião de 29/ago (decisão 6); piloto roda pela pousada com contrato de intermediação; lançamento só com estrutura definitiva."}
+];
+const cls = v => v==="Alta"||v==="Alto" ? "alta" : (v==="Média"||v==="Médio" ? "media" : "baixa");
+function htmlRiscos(cat){
+  const L = RISCOS.filter(r=>r.cat===cat);
+  return L.map(r=>`<div class="rk ${cls(r.i)}">
+    <div class="rk-h"><b>${r.id} · ${r.n}</b>
+      <span class="tag ${cls(r.p)}">prob. ${r.p}</span>
+      <span class="tag ${cls(r.i)}">impacto ${r.i}</span>
+      <span class="tag dono">${r.dono}</span></div>
+    <div class="rk-m">${r.d}</div>
+    <div class="rk-m" style="margin-top:6px"><b>Resposta:</b> ${r.m}</div>
+  </div>`).join("");
+}
+function matrizRiscos(){
+  const niveis=["Alta","Média","Baixa"], imps=["Alto","Médio","Baixo"];
+  return `<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">
+   <tr><th style="padding:6px;border:1px solid var(--line);background:#F4F6F1"></th>
+   ${imps.map(i=>`<th style="padding:6px;border:1px solid var(--line);background:#F4F6F1">Impacto ${i}</th>`).join("")}</tr>
+   ${niveis.map(p=>`<tr><th style="padding:6px;border:1px solid var(--line);background:#F4F6F1;text-align:left">Prob. ${p}</th>
+     ${imps.map(i=>{const L=RISCOS.filter(r=>r.p===p&&r.i===i);
+       return `<td style="padding:6px;border:1px solid var(--line);text-align:center">${L.length?L.map(r=>r.id).join(", "):"—"}</td>`;}).join("")}</tr>`).join("")}
+  </table>`;
+}
+
+
+/* ============ MOTOR DO CALENDÁRIO DE TAREFAS ============ */
+const MESES_PT = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const hojeISO = () => new Date().toISOString().slice(0,10);
+const tskAtrasada = t => t.data < hojeISO() && t.status!=="concluida" && t.status!=="cancelada";
+function fmtDia(iso){ const [y,m,d]=iso.split("-"); return {d:+d, mes:MESES_PT[+m-1].slice(0,3)}; }
+
+function htmlTarefas(){
+  const T2 = [...TAREFAS].sort((a,b)=>a.data.localeCompare(b.data));
+  const atras = T2.filter(tskAtrasada).length;
+  const done = T2.filter(t=>t.status==="concluida").length;
+  const and  = T2.filter(t=>t.status==="andamento").length;
+  const pend = T2.filter(t=>t.status==="pendente").length;
+  let html = `<div class="tbar no-print">
+    <button class="btn b-sug" onclick="abrirTarefa()">＋ Nova tarefa</button>
+    <button class="btn b-out" onclick="gerarRelatorioCrono()">⬇ Gerar relatório</button>
+  </div>
+  <div class="tbar">
+    <span class="chipstat">Total <b>${T2.length}</b></span>
+    <span class="chipstat">Concluídas <b>${done}</b></span>
+    <span class="chipstat">Em andamento <b>${and}</b></span>
+    <span class="chipstat">Pendentes <b>${pend}</b></span>
+    ${atras?`<span class="chipstat" style="background:#FCE9E7;border-color:#D9A39C">Atrasadas <b>${atras}</b></span>`:""}
+  </div>`;
+  let mesAtual = "";
+  T2.forEach(t=>{
+    const [y,m] = t.data.split("-");
+    const chaveMes = MESES_PT[+m-1]+" "+y;
+    if(chaveMes!==mesAtual){ mesAtual=chaveMes; html += `<div class="mesh">${chaveMes}</div>`; }
+    const f = fmtDia(t.data);
+    const atrasCls = tskAtrasada(t) ? " atras" : (t.status==="concluida"?" concluida":"");
+    html += `<div class="tsk${atrasCls}">
+      <div class="tsk-d"><b>${f.d}</b><span>${f.mes}</span></div>
+      <div class="tsk-c">
+        <div class="tsk-t">${esc(t.t)}</div>
+        <div class="tsk-m">${esc(t.resp)}${t.local?` · 📍 ${esc(t.local)}`:""}${t.como?` · ${esc(t.como)}`:""}</div>
+      </div>
+      <span class="stx ${t.status}">${t.status}</span>
+      <button class="tsk-edit no-print" onclick="abrirTarefa('${t.id}')">✎</button>
+    </div>`;
+  });
+  return html;
+}
+
+function abrirTarefa(id){
+  const t = id ? TAREFAS.find(x=>x.id===id) : null;
+  mo().innerHTML = `
+    <h3>${t?"Editar tarefa":"Nova tarefa"}</h3>
+    <div class="mh">Defina o quê, quem, quando, onde e como. Só fundadores salvam — toda alteração fica registrada.</div>
+    <label>O quê — ação/tarefa</label>
+    <input id="tT" value="${t?esc(t.t).replace(/"/g,"&quot;"):""}" placeholder="Ex.: Fechar a tabela de tarifas">
+    <label>Quem — responsável</label>
+    <input id="tR" value="${t?esc(t.resp).replace(/"/g,"&quot;"):""}" placeholder="Ex.: Coordenação / Marta">
+    <label>Quando — data</label>
+    <input id="tD" type="date" value="${t?t.data:hojeISO()}">
+    <label>Onde (opcional)</label>
+    <input id="tL" value="${t?esc(t.local||"").replace(/"/g,"&quot;"):""}" placeholder="Ex.: Fazenda da Pedra Pintada">
+    <label>Como / observações (opcional)</label>
+    <textarea id="tC" style="min-height:60px">${t?esc(t.como||""):""}</textarea>
+    <label>Status</label>
+    <select id="tS">${["pendente","andamento","concluida","cancelada"].map(x=>`<option value="${x}" ${t&&t.status===x?"selected":""}>${x}</option>`).join("")}</select>
+    <div class="hint">Salvando como <b>${esc(EU?EU.nome:"— entre no sistema")}</b>. A alteração fica registrada no histórico.</div>
+    ${t&&t.hist&&t.hist.length?`<div class="hint" style="margin-top:8px"><b>Histórico:</b><br>${t.hist.slice(-4).map(h=>`${esc(h.quem)} · ${new Date(h.quando).toLocaleDateString("pt-BR")} — ${esc(h.resumo)}`).join("<br>")}</div>`:""}
+    <label>Confirme sua senha para salvar</label>
+    <input type="password" id="tSenha" placeholder="senha de ${esc(EU?EU.nome.split(" ")[0]:"fundador")}" onkeydown="if(event.key==='Enter')salvarTarefa(${t?`'${t.id}'`:"null"})">
+    <div class="hint">A senha é pedida a cada alteração — toda mudança fica registrada com o nome de quem fez.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-ok" onclick="salvarTarefa(${t?`'${t.id}'`:"null"})">Salvar</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+function salvarTarefa(id){
+  if(!EU || !ehFundador()){ exigirLogin(); return; }
+  const p = achaPessoa(EU.id);
+  const campo = document.getElementById("tSenha");
+  if(!campo || campo.value !== senhaDe(p)){
+    if(campo) campo.value="";
+    return alert("Senha incorreta. A alteração não foi salva.");
+  }
+  const titulo = document.getElementById("tT").value.trim();
+  const resp   = document.getElementById("tR").value.trim();
+  const data   = document.getElementById("tD").value;
+  if(!titulo) return alert("Descreva a tarefa.");
+  if(!resp)   return alert("Informe o responsável.");
+  if(!data)   return alert("Informe a data.");
+  const local = document.getElementById("tL").value.trim();
+  const como  = document.getElementById("tC").value.trim();
+  const stt   = document.getElementById("tS").value;
+  if(id){
+    const t = TAREFAS.find(x=>x.id===id);
+    const mud = [];
+    if(t.t!==titulo) mud.push("texto");
+    if(t.resp!==resp) mud.push("responsável → "+resp);
+    if(t.data!==data) mud.push("data → "+data.split("-").reverse().join("/"));
+    if(t.status!==stt) mud.push("status → "+stt);
+    Object.assign(t,{t:titulo,resp,data,local,como,status:stt});
+    t.hist = t.hist||[];
+    t.hist.push({quem:p.nome, quando:Date.now(), resumo: mud.length?mud.join(", "):"revisão sem mudança de campo"});
+  } else {
+    TAREFAS.push({id:"t"+Date.now(), t:titulo, resp, data, local, como, status:stt,
+      hist:[{quem:p.nome, quando:Date.now(), resumo:"tarefa criada"}]});
+  }
+  gravarConfig(); salvarLocal(); fechar(); render();
+}
+
+function gerarRelatorioCrono(){
+  const T2 = [...TAREFAS].sort((a,b)=>a.data.localeCompare(b.data));
+  const atras = T2.filter(tskAtrasada);
+  const porResp = {};
+  T2.forEach(t=>{ const r=t.resp||"—"; porResp[r]=porResp[r]||{tot:0,done:0}; porResp[r].tot++; if(t.status==="concluida") porResp[r].done++; });
+  const m = document.getElementById("main");
+  const orig = abaAtual;
+  let html = `<div class="blk"><div class="blk-h"><h3>Relatório do cronograma — ${new Date().toLocaleDateString("pt-BR")}</h3></div><div class="blk-b">
+    <div class="dl"><span>Total de tarefas</span><b>${T2.length}</b></div>
+    <div class="dl"><span>Concluídas</span><b>${T2.filter(t=>t.status==="concluida").length}</b></div>
+    <div class="dl"><span>Em andamento</span><b>${T2.filter(t=>t.status==="andamento").length}</b></div>
+    <div class="dl"><span>Pendentes</span><b>${T2.filter(t=>t.status==="pendente").length}</b></div>
+    <div class="dl"><span>Atrasadas</span><b>${atras.length}</b></div>
+  </div></div>`;
+  if(atras.length){
+    html += `<div class="blk"><div class="blk-h"><h3>⚠ Tarefas atrasadas — atenção imediata</h3></div><div class="blk-b">
+      ${atras.map(t=>`<div class="dl"><span>${esc(t.t)}<span class="s">${esc(t.resp)}</span></span><b>${t.data.split("-").reverse().join("/")}</b></div>`).join("")}
+    </div></div>`;
+  }
+  html += `<div class="blk"><div class="blk-h"><h3>Carga por responsável</h3></div><div class="blk-b">
+    ${Object.entries(porResp).sort((a,b)=>b[1].tot-a[1].tot).map(([r,v])=>`<div class="dl"><span>${esc(r)}</span><b>${v.done}/${v.tot} concluídas</b></div>`).join("")}
+  </div></div>`;
+  html += `<div class="blk"><div class="blk-h"><h3>Todas as tarefas, por data</h3></div><div class="blk-b">${
+    T2.map(t=>`<div class="dl"><span>${t.data.split("-").reverse().join("/")} — ${esc(t.t)}<span class="s">${esc(t.resp)} · ${t.status}${t.local?` · ${esc(t.local)}`:""}</span></span></div>`).join("")
+  }</div></div>`;
+  m.innerHTML = html;
+  document.title = "Circuito de Cocais — Relatório do Cronograma — " + new Date().toLocaleDateString("pt-BR");
+  window.print();
+  setTimeout(()=>{ document.title="Circuito Turístico de Cocais — Sistema de Gestão"; abaAtual=orig; render(); }, 900);
+}
+
+/* ---------- CONTEÚDO ---------- */
+function BLOCOS(){
+ const c = C();
+ return [
+ /* ============ VISÃO GERAL ============ */
+ {id:"v0", aba:"visao", t:"Antes de começar", h:`
+  ${contaAlertas()?`<div class="warnbox" style="background:#FCF5E2;border-color:#E4D3A0;color:#6B540A">
+    <b>Há ${contaAlertas()} pendência(s) aguardando o grupo.</b>
+    Clique na aba <b>⚠ Alertas</b>, ali em cima, para ver e resolver antes de seguir para as demais abas.
+    <div style="margin-top:9px"><button class="btn b-sug no-print" onclick="irPara('alertas')">Ver pendências</button></div>
+  </div>`:`<div class="warnbox" style="background:#E4F0E4;border-color:#9CB89C;color:#1B4D1F">
+    <b>Nenhuma pendência no momento.</b> Quando houver algo para o grupo decidir, aparece na aba <b>⚠ Alertas</b>.
+  </div>`}
+  <div class="note">Os avisos ficam concentrados na aba Alertas para não poluir as demais telas do sistema.</div>`},
+
+ {id:"v1", aba:"visao", t:"O projeto em uma página", h:`
+  <p>Cocais já tem tudo o que um destino turístico precisa. O que faltava era organizar, conectar e mostrar — e parte disso já está andando.</p>
+  <p>Os atrativos do distrito, organizados em <b>quatro circuitos</b>, todos com um mesmo ponto fixo de apoio: a <b>Pousada das Cores</b>, partida e retorno de cada passeio, e base das noites no <b>Largo do Rosário</b>.</p>
+  <div class="note">O visitante hoje vai a um atrativo, não entende o que vê e vai embora sem consumir nada. Organizados em circuito, esses mesmos atrativos passam a retê-lo por dois ou três dias. Cada dia a mais é dinheiro que circula em Cocais.</div>`},
+
+ {id:"v2", aba:"visao", t:"O diagnóstico", h:`
+  <p>Os atrativos existem. Recebem gente. <b>Mas não se falam.</b></p>
+  <ul>
+   <li>Quem visita um, não sabe dos outros</li>
+   <li>Quem vê a Pedra Pintada, vê pedra riscada</li>
+   <li>Não há ponto fixo de partida e retorno — cada passeio parece evento avulso</li>
+   <li>Produtores não aparecem no roteiro do turista</li>
+   <li>Falta conteúdo próprio nos canais digitais que já existem</li>
+  </ul>
+  <div class="note">Nada disso se resolve com obra. Resolve-se com organização, informação e articulação entre quem já está aqui.</div>`},
+
+ {id:"v3", aba:"visao", t:"Natureza e arqueologia", h:`
+  <div class="dl"><span>Fazenda da Pedra Pintada<span class="s">122 pinturas rupestres de ~6.000 anos · animais · IPHAN regularizado</span></span><b>3 km</b></div>
+  <div class="dl"><span>Queda do Véu<span class="s">cachoeira com poço para banho</span></span><b>4 km</b></div>
+  <div class="dl"><span>Cachoeira do Leão<span class="s">pedra em formato de leão</span></span><b>5 km</b></div>
+  <div class="dl"><span>Cachoeira da Cambota<span class="s">com Lajeado e Cambotinha · entrada gratuita</span></span><b>6 km</b></div>`},
+
+ {id:"v4", aba:"visao", t:"História e memória", h:`
+  <div class="dl"><span><b>Igreja e Museu das Cores</b><span class="s">dentro da própria pousada · partida do Circuito 3</span></span></div>
+  <div class="dl"><span><b>Igreja de Sant'Anna</b><span class="s">1737, a mais antiga do distrito, talha dourada</span></span></div>
+  <div class="dl"><span><b>Igreja de N. Sra. do Rosário</b><span class="s">1855, erguida por negros e mestiços, tombada pelo IPHAN</span></span></div>
+  <div class="dl"><span><b>Santuário de São João Batista</b><span class="s">obra de Aleijadinho e de Mestre Ataíde</span></span></div>
+  <div class="dl"><span><b>Sobrado do Cartório</b><span class="s">mais de 200 anos · previsto para abrigar o CAT</span></span></div>
+  <div class="dl"><span><b>Museu Histórico Fernando Toco</b><span class="s">casa do século XVIII que pertenceu ao Barão de Cocais</span></span></div>
+  <div class="note">Barão de Cocais e o distrito de Cocais já têm página oficial própria no site do Caminho Religioso da Estrada Real — a maior rota de turismo religioso do Brasil. O Circuito 3 já é parte confirmada dessa rota, não uma candidatura.</div>`},
+
+ {id:"v5", aba:"visao", t:"Produção rural e sabores", h:`
+  <div class="dl"><span><b>Sítio Ouro Fino</b><span class="s">goiabada cascão em tacho de cobre — Patrimônio Imaterial</span></span></div>
+  <div class="dl"><span><b>Vale da Lua</b> — Mirtes<span class="s">café da roça, quitandas, doce de leite claro</span></span></div>
+  <div class="dl"><span><b>Laticínios Cocais</b><span class="s">queijo produzido no local</span></span></div>
+  <div class="dl"><span><b>Aroeira</b> — Associação dos Apicultores<span class="s">mel e derivados</span></span></div>
+  <div class="dl"><span><b>Cachaçaria</b><span class="s">alambique local</span></span></div>`},
+
+ {id:"v6", aba:"visao", t:"O Largo do Rosário à noite", h:`
+  <p>Todo circuito, em qualquer noite da estadia, converge para o mesmo lugar.</p>
+  <span class="pill">Confraria Cocais</span><span class="pill">Bistrô Soulauro</span><span class="pill">Bistrô Quintão</span>`},
+
+ {id:"v7", aba:"visao", t:"A base operacional", h:`
+  <p>A <b>Pousada das Cores</b> é o centro operacional do circuito.</p>
+  <div class="dl"><span>Suítes para venda ao circuito</span><b>${P.suites}</b></div>
+  <div class="dl"><span>Capacidade mínima<span class="s">${P.porSuite} pessoas por suíte</span></span><b>~${c.cap} pessoas/noite</b></div>
+  <div class="dl"><span>Restaurante próprio</span><b>sim</b></div>
+  <div class="dl"><span>Passaporte da Estrada Real</span><b>emite</b></div>
+  <div class="note">Ponto de partida e retorno dos quatro circuitos. Quem se hospeda sai e volta para lá. Quem não se hospeda pode usá-la como ponto de apoio, café da manhã ou descanso antes e depois dos passeios.</div>`},
+
+ {id:"v8", aba:"visao", t:"Como organizamos os empreendimentos", h:`
+  <p>Todo item novo entra primeiro num grupo. Só depois se decide se vira parada de circuito ou item de menu.</p>
+  <div class="dl"><span><b>G1 — Patrimônio que se vê</b><span class="s">histórico, arqueológico e visual</span></span></div>
+  <div class="dl"><span><b>G2 — Patrimônio que se come</b><span class="s">gastronomia e produção rural</span></span></div>
+  <div class="dl"><span><b>G3 — Patrimônio que se sente</b><span class="s">natureza, sensação e experiência</span></span></div>
+  <div class="note">C1 combina G1 com G3 · C2 é G2 puro · C3 é G1 puro · C4 é G3 puro.</div>`},
+
+ /* ============ CIRCUITOS ============ */
+ {id:"c0", aba:"circ", t:"A pousada como ponto fixo", h:`
+  <p><b>NA IDA</b> — Quem se hospeda sai direto daqui. Quem não se hospeda encontra o grupo aqui, e pode tomar o café da manhã antes de sair.</p>
+  <p><b>NA VOLTA</b> — Descanso e refeição antes de pegar a estrada. Vale para hóspede e para quem veio só passar o dia.</p>
+  <div class="note">Cada circuito começa e termina na Pousada das Cores. Cada noite, a experiência se completa no Largo do Rosário.</div>`},
+
+ {id:"c1", aba:"circ", t:"Circuito 1 — Águas e Pedras", h:`
+  <p class="lbl">Dia inteiro · van · 15 km · G1 + G3</p>
+  <div class="seq"><span class="p">Pousada das Cores</span><br>↓ Fazenda da Pedra Pintada<br>↓ Queda do Véu<br>↓ Cachoeira do Leão<br>↓ <span class="p">Pousada das Cores</span></div>
+  <div class="note">Seis mil anos de pinturas rupestres e duas cachoeiras em cinco quilômetros de estrada. Não existe combinação parecida na região.</div>`},
+
+ {id:"c2", aba:"circ", t:"Circuito 2 — Rota do Sabor de Cocais", h:`
+  <p class="lbl">Dia inteiro · van · cinco produtores · G2</p>
+  <div class="seq"><span class="p">Pousada das Cores</span><br>↓ Laticínios Cocais<br>↓ Sítio Ouro Fino<br>↓ Cachaçaria<br>↓ Vale da Lua<br>↓ Aroeira Apicultores<br>↓ <span class="p">Pousada das Cores</span></div>
+  <div class="note">Queijo, goiabada, cachaça, quitanda e mel, todos vistos sendo feitos. Candidato natural à Rota Gastronômica oficial do aplicativo da Estrada Real.</div>`},
+
+ {id:"c3", aba:"circ", t:"Circuito 3 — Memória e Fé", h:`
+  <p class="lbl">Meio período · inteiramente a pé · sem custo de transporte · G1</p>
+  <div class="seq"><span class="p">Pousada das Cores</span> (Igreja e Museu das Cores)<br>↓ Igreja de Sant'Anna<br>↓ Igreja do Rosário<br>↓ Sobrado do Cartório<br>↓ Museu Fernando Toco<br>↓ <span class="p">Pousada das Cores</span></div>
+  <div class="note">Custo de operação zero. O Santuário de São João Batista reúne obra de Aleijadinho e de Mestre Ataíde. E o circuito inteiro já é parte oficial da maior rota de turismo religioso do Brasil.</div>`},
+
+ {id:"c4", aba:"circ", t:"Circuito 4 — Cachoeira da Cambota", h:`
+  <p class="lbl">Meio período · van de apoio · 6 km · G3</p>
+  <div class="seq"><span class="p">Pousada das Cores</span><br>↓ Cachoeira da Cambota<br>↓ <span class="p">Pousada das Cores</span></div>
+  <div class="note">Entrada gratuita, a seis quilômetros da sede. Opção mais leve para fechar o dia. Pela proximidade, costuma ser coberto pelo apoio da própria pousada, sem locação paga.</div>`},
+
+ {id:"c5", aba:"circ", t:"Por que quatro circuitos, e não um", h:`
+  <p>Com um único passeio, o visitante fica <b>duas noites</b>. Com quatro circuitos — todos ancorados na mesma pousada e na mesma praça à noite — o padrão passa a ser <b>três ou quatro noites</b>, e ainda sobra motivo para voltar.</p>
+  <p>Cada noite a mais é receita para a hospedagem, para o comércio e para os bares do distrito.</p>`},
+
+ {id:"c6", aba:"circ", t:"Como chegar — multimodal", h:`
+  <p>O circuito aceita quatro formas de chegada: <b>trem, ônibus, carro ou van</b>.</p>
+  <p><b>O trem é o diferencial real.</b> Barão de Cocais é parada confirmada da Estrada de Ferro Vitória a Minas, operada pela Vale — a única ferrovia de passageiros de longa distância com operação diária do Brasil.</p>
+  <div class="dl"><span>Municípios entre BH e Vitória</span><b>42</b></div>
+  <div class="dl"><span>Partida diária de Belo Horizonte</span><b>7h</b></div>
+  <div class="dl"><span>Horário noturno sazonal</span><b>a partir de 2026</b></div>
+  <div class="note">O bilhete é comprado pelo turista direto com a Vale, fora do pacote. Abre o circuito para quem parte de Rio Piracicaba, Nova Era, Ipatinga ou Governador Valadares sem carro próprio.</div>`},
+
+ {id:"c7", aba:"circ", t:"Menu de atrativos individuais", h:`
+  <p>Nem todo item precisa estar dentro de um circuito fechado.</p>
+  <div class="dl"><span><b>Passeio a cavalo</b><span class="s">saindo da pousada · novo item, a estruturar · G3</span></span></div>
+  <div class="dl"><span><b>Cozinha Escola</b><span class="s">treinamento culinário · só em dias de semana · G2</span></span></div>
+  <div class="dl"><span><b>Kit Cachoeira</b><span class="s">vendido na pousada</span></span><b>${br(P.kitMin)}–${P.kitMax}</b></div>
+  <div class="note">A mapear: pôr do sol na Serra do Garimpo — candidato forte (G3), ainda sem estrutura de visitação definida.</div>`},
+
+ {id:"c8", aba:"circ", t:"Prontidão para eventos esportivos", h:`
+  <p>A região tem calendário de eventos de montanha: corrida de trilha, ciclismo e moto.</p>
+  <p>A meta não é criar um circuito fixo de aventura, e sim ter oferta pronta para vender <b>especificamente quando cada evento acontecer</b>.</p>
+  <div class="note">Datas ainda não recebidas. Assim que definidas, monta-se pacote por evento, aproveitando o público que já vem à região.</div>`},
+
+ /* ============ NÚMEROS ============ */
+ {id:"n1", aba:"num", t:"Quanto cada visitante movimenta", h:`
+  <div class="dl"><span>Entradas nos atrativos</span><b>${br(P.entradas)}</b></div>
+  <div class="dl"><span>Consumo com produtores</span><b>${br(P.produtores)}</b></div>
+  <div class="dl"><span>Bares e bistrôs do Largo</span><b>${br(P.bares)}</b></div>
+  <div class="dl"><span>Hospedagem — 2 noites</span><b>${br(P.hospedagem)}</b></div>
+  <div class="tot"><span>Total por visitante</span><span>${br(c.g)}</span></div>
+  <div class="note">Hospedagem validada com dado real: casal a ${br(P.diariaCasal)} a diária com café, o que dá ${br(P.diariaCasal)} por pessoa em duas noites. Bares: cinco cervejas e uma porção.</div>`},
+
+ {id:"n2", aba:"num", t:"E esse número é conservador", h:`
+  <div class="dl"><span>Setur-MG — gasto médio geral<span class="s">Pesquisa de Demanda Turística, 2017</span></span><b>R$ 704,10</b></div>
+  <div class="dl"><span>Setur-MG — ecoturismo<span class="s">Pesquisa de Demanda Turística, 2017</span></span><b>R$ 474,02</b></div>
+  <div class="dl"><span>IBGE / PNAD Contínua<span class="s">viagens nacionais com pernoite, MG destino, 2024</span></span><b>R$ 1.269</b></div>
+  <div class="note">A premissa de ${br(c.g)} está abaixo dos dois principais benchmarks oficiais.</div>`},
+
+ {id:"n3", aba:"num", t:"O que pode circular em Cocais", h:`
+  <div class="dl"><span>Fase 1<span class="s">${P.fase1} visitantes/mês · ${br(c.fase(P.fase1).mes)}/mês</span></span><b>${mil(c.fase(P.fase1).ano)}</b></div>
+  <div class="dl"><span>Fase 2<span class="s">${P.fase2} visitantes/mês · ${br(c.fase(P.fase2).mes)}/mês</span></span><b>${mil(c.fase(P.fase2).ano)}</b></div>
+  <div class="dl"><span>Fase 3<span class="s">${P.fase3} visitantes/mês · ${br(c.fase(P.fase3).mes)}/mês</span></span><b>${mil(c.fase(P.fase3).ano)}</b></div>
+  <div class="note">Base zero: Cocais já recebe cerca de 40 visitantes por fim de semana, não organizados. As metas são visitantes adicionais, convertidos ao circuito estruturado.</div>`},
+
+ {id:"n4", aba:"num", t:"Como se chega lá", h:`
+  <div class="dl"><span>Mês 1–2 · piloto<span class="s">20 visitantes/mês</span></span><b>${br(20*c.g)}</b></div>
+  <div class="dl"><span>Mês 3–4<span class="s">40 visitantes/mês</span></span><b>${br(40*c.g)}</b></div>
+  <div class="dl"><span>Mês 5–6 · meta Fase 1<span class="s">${P.fase1} visitantes/mês</span></span><b>${br(c.fase(P.fase1).mes)}</b></div>
+  <div class="dl"><span>Ano 2 · Fase 2<span class="s">${P.fase2} visitantes/mês</span></span><b>${br(c.fase(P.fase2).mes)}</b></div>
+  <div class="dl"><span>Ano 2–3 · Fase 3<span class="s">${P.fase3} visitantes/mês</span></span><b>${br(c.fase(P.fase3).mes)}</b></div>
+  <div class="note">O ritmo depende de duas coisas: guias contratados e presença digital ativa.</div>`},
+
+ {id:"n5", aba:"num", t:"Quanto cada parceiro recebe por ano", h:`
+  <p class="lbl">Fase 2 · ${P.fase2} visitantes/mês · já líquido do fundo de ${P.fundoPct}%</p>
+  ${c.parceiros.map(x=>`<div class="dl"><span>${x[0]}</span><b>${br(x[1])}</b></div>`).join("")}
+  <div class="tot"><span>Subtotal parceiros</span><span>${br(c.subParc)}</span></div>`},
+
+ {id:"n6", aba:"num", t:"Onde tudo isso soma", h:`
+  <div class="dl"><span>Subtotal — parceiros do circuito</span><b>${br(c.subParc)}</b></div>
+  <div class="dl"><span>Hospedagem e refeições</span><b>${br(c.hosp)}</b></div>
+  <div class="dl"><span>Fundo do circuito (${P.fundoPct}%, retido)</span><b>${br(c.fundoAno)}</b></div>
+  <div class="tot"><span>Total movimentado no distrito</span><span>${br(c.total)}</span></div>
+  <div class="note">Bares e bistrôs não sofrem retenção do fundo: o consumo noturno é livre, não vendido pelo circuito como pacote.</div>`},
+
+ {id:"n7", aba:"num", t:"Kit Cachoeira", h:`
+  <p>Nova linha de receita: vendida separadamente na pousada, para quem faz o Circuito 1 ou o Circuito 4. Água, barra de cereal e fruta.</p>
+  <div class="dl"><span>Valor por kit</span><b>${br(P.kitMin)}–${P.kitMax}</b></div>
+  <div class="note">Ainda não entra nas projeções de fase: depende de definir o percentual de visitantes que efetivamente fazem os circuitos de cachoeira.</div>`},
+
+ {id:"n8", aba:"num", t:"Quem ganha com isso", h:`
+  <p class="lbl">Beneficiários diretos</p>
+  <p>Proprietários dos atrativos e do sítio arqueológico · os cinco produtores rurais · as três casas do Largo · o Museu Fernando Toco · a pousada como base operacional.</p>
+  <p class="lbl">Beneficiários indiretos</p>
+  <p>Agricultura familiar, que fornece goiaba, leite e mandioca · comércio do distrito · artesãos e quitandeiras · prestadores de serviço · e todo morador, pela valorização do distrito.</p>
+  <p class="lbl">Geração de trabalho</p>
+  <div class="dl"><span>Guias credenciados</span><b>2 a 3</b></div>
+  <div class="dl"><span>Motorista</span><b>1</b></div>
+  <div class="dl"><span>Cozinha, atendimento e recepção</span><b>2 a 3</b></div>
+  <div class="dl"><span>Ampliação nos cinco produtores</span><b>3 a 5</b></div>
+  <div class="tot"><span>Total estimado</span><span>8 a 12 postos</span></div>`},
+
+ {id:"n9", aba:"num", t:"Ganhos para o município", h:`
+  <ul>
+   <li>Arrecadação de ISS sobre os serviços turísticos prestados</li>
+   <li>Posição fortalecida no roteiro Entre Serras, do Circuito do Ouro</li>
+   <li>Cocais consolidada como ponto confirmado da Estrada Real</li>
+   <li>Ativação do CAT previsto para o Sobrado do Cartório</li>
+   <li>Base concreta para pleitear recursos estaduais e federais</li>
+   <li>Preservação ativa do patrimônio: o que gera renda é o que a comunidade protege</li>
+  </ul>`},
+
+ /* ============ OPERAÇÃO ============ */
+ {id:"o1", aba:"oper", t:"Grupos e guia", h:`
+  <div class="dl"><span>Grupo por saída<span class="s">mínimo operacional e capacidade da van</span></span><b>${P.grupoMin} a ${P.grupoMax}</b></div>
+  <div class="dl"><span>Guia credenciado Cadastur<span class="s">conforme o tamanho do grupo</span></span><b>${br(P.guiaMin)}–${br(P.guiaMax)}/dia</b></div>
+  <div class="dl"><span>Critério de participação</span><b>por escrito</b></div>
+  <div class="note">Nenhum parceiro perde autonomia sobre o próprio negócio, e nenhum é favorecido em relação aos demais.</div>`},
+
+ {id:"o2", aba:"oper", t:"Transporte com preço previsível", h:`
+  <p>A van da pousada é apoio de transporte, nunca serviço cobrado à parte, já que não é licenciada para transporte profissional. Acima de ${P.grupoMax} pessoas, aciona-se van licenciada de terceiros.</p>
+  <div class="dl"><span>Locação de van de terceiros</span><b>${br(P.vanMin)}–${br(P.vanMax)}</b></div>
+  <div class="dl"><span>Grupo de 8 a 10 pessoas</span><b>${br(P.prov810)}/pessoa</b></div>
+  <div class="dl"><span>Grupo de 11 a ${P.grupoMax} pessoas</span><b>${br(P.prov1113)}/pessoa</b></div>
+  <div class="note">Provisão calculada pelo cenário mais caro, para que o turista pague o mesmo independentemente do veículo. No Circuito 4, a 6 km da sede, o apoio da própria pousada cobre a demanda quase sempre.</div>`},
+
+ {id:"o3", aba:"oper", t:"O fundo do circuito", h:`
+  <p><b>${P.fundoPct}% do valor de cada pacote vendido</b>, de forma igual para todos os parceiros, sem que ninguém precise mexer no próprio preço.</p>
+  <p>A finalidade é ser <b>reserva de contingência</b>: imprevistos, manutenção do ponto de apoio, reposição de material impresso e de primeiros socorros, e custos que não cabem em nenhum parceiro isolado.</p>
+  <div class="note">O custo do guia não sai do fundo — é custo direto dentro do pacote, rateado por saída, como o transporte e as entradas. O fundo arrecada cerca de R$ 14 por pessoa, contra cerca de R$ 45 de guia: nunca daria conta em nenhum volume. Com o guia no custo direto, a conta fecha em qualquer tamanho de grupo.</div>
+  <div class="note">Precedente: a Pousada Uacari, em Mamirauá (AM), referência nacional em turismo de base comunitária, cobra uma Taxa de Apoio Socioambiental dentro da própria tarifa, revertida a projetos comunitários.</div>`},
+
+ {id:"o4", aba:"oper", t:"Custos operacionais", h:`
+  <div class="dl"><span>Material impresso <span class="s">mapa e placas, 1ª leva</span></span><b>R$ 1.500–3.000</b></div>
+  <div class="dl"><span>Kit de primeiros socorros</span><b>R$ 150–300</b></div>
+  <div class="dl"><span>Rádio comunicador</span><b>já adquirido</b></div>
+  <div class="dl"><span>Manutenção do ponto de apoio</span><b>a decidir</b></div>
+  <div class="dl"><span>Coleta de lixo nos pontos de fluxo</span><b>a decidir</b></div>
+  <div class="dl"><span>Identificação visual do guia</span><b>a decidir</b></div>
+  <div class="dl"><span>Seguro avulso por evento</span><b>em aberto</b></div>`},
+
+ {id:"o5", aba:"oper", t:"Protocolo de emergência", h:`
+  <p>Sem seguro formal por enquanto. O protocolo se apoia na infraestrutura de pronto atendimento e ambulância já existente em Cocais.</p>
+  <div class="note">Duas vias de comunicação na Pedra Pintada: rádio comunicador já adquirido e ponto de internet no local — já que não há sinal de celular na área.</div>`},
+
+ {id:"o6", aba:"oper", t:"Qualificação dos parceiros", h:`
+  <p><b>Ficha técnica</b> — o que oferece, condições, valores e horário, documentado de forma padronizada para cada atrativo e para todo item novo que surgir.</p>
+  <p><b>Teste inaugural</b> — antes de qualquer lançamento, a coordenação testa pessoalmente cada serviço. Nenhum parceiro entra no roteiro sem ter sido experimentado por quem está vendendo a experiência.</p>
+  <div class="note">Um serviço mal-entregue pesa contra todos os outros.</div>`},
+
+ /* ============ MODELO DE NEGÓCIO ============ */
+ {id:"m1", aba:"neg", t:"Como o preço é montado", h:`
+  <div class="warnbox">Todos os valores desta aba são estimativas de referência, ainda não aprovadas pelo grupo. Os preços finais serão definidos atração por atração.</div>
+  <div class="dl"><span><b>1. Custo direto</b><span class="s">entradas, transporte, guia, alimentação, kit</span></span><b>cada parceiro</b></div>
+  <div class="dl"><span><b>2. Fundo do circuito — ${P.fundoPct}%</b><span class="s">reserva de contingência</span></span><b>caixa comum</b></div>
+  <div class="dl"><span><b>3. Margem dos fundadores — ${P.margemPct}%</b><span class="s">estruturação e operação</span></span><b>fundadores</b></div>
+  <div class="dl"><span><b>4. Comissão da agência</b><span class="s">só na venda por canal terceiro</span></span><b>agência</b></div>`},
+
+ {id:"m2", aba:"neg", t:"Circuito de dia inteiro — referência", h:`
+  <p class="lbl">Entradas ${br(P.entradas)} · transporte ${br(P.cdTransporte)} · almoço ${br(P.cdAlmoco)} · kit ${br(P.cdKit)} · guia ${br(P.guiaDia)} rateado</p>
+  ${[8,10,13].map(n=>{const d=c.dia(n);return `<div class="dl"><span>${n} pessoas<span class="s">custo ${br2(d.cd)} · fundo ${br2(d.fu)} · fundadores ${br2(d.mg)}</span></span><b>${br2(d.net)}</b></div>`}).join("")}
+  <div class="note">Valores de preço net por pessoa. Preço de tabela ao turista, em qualquer canal: <b>${br(P.precoTabela)} por pessoa</b>.</div>`},
+
+ {id:"m3", aba:"neg", t:"Circuito 3 — a porta de entrada", h:`
+  <p class="lbl">Meio período, a pé, sem transporte e sem almoço</p>
+  ${[8,10,13].map(n=>{const d=c.c3(n);return `<div class="dl"><span>${n} pessoas<span class="s">custo direto ${br2(d.cd)} · net ${br2(d.net)}</span></span><b>${br(Math.ceil(d.net/1))}</b></div>`}).join("")}
+  <div class="note">Valores que o turista paga, arredondados. É o circuito de custo zero de operação — e o mais fácil de vender primeiro.</div>`},
+
+ {id:"m4", aba:"neg", t:"Paridade de preço entre canais", h:`
+  <p>O preço final ao turista é o mesmo, comprando direto com o circuito ou por agência. Isso é condição para que as agências vendam: se descobrirem que o canal direto é mais barato, deixam de oferecer o produto.</p>
+  <div class="dl"><span>Agência / operadora<span class="s">circuito recebe ${br(c.dia(10).net)} net</span></span><b>${br(P.precoTabela)}</b></div>
+  <div class="dl"><span>Venda direta<span class="s">circuito recebe ${br(P.precoTabela)}</span></span><b>${br(P.precoTabela)}</b></div>
+  <div class="note">Os ${br(P.precoTabela - c.dia(10).net)} de diferença ficam com os fundadores — recompensa por vender sem intermediário, sem penalizar quem trouxe o cliente.</div>`},
+
+ {id:"m5", aba:"neg", t:"Retorno projetado aos fundadores", h:`
+  <p class="lbl">Grupo médio de 10 pessoas, apenas circuitos de dia inteiro, sem a margem adicional da venda direta</p>
+  ${[P.fase1,P.fase2,P.fase3].map((v,i)=>{const r=c.retorno(v);return `<div class="dl"><span>Fase ${i+1}<span class="s">${v}/mês · margem total ${br(r.ano)}/ano</span></span><b>${br(r.cada)}</b></div>`}).join("")}
+  <div class="note">Valores por fundador, por ano. ${br(P.precoTabela)} está dentro da faixa de mercado: passeios de dia inteiro por agências locais vão de R$ 150 a R$ 450. Cocais fica na faixa alta — sustentável porque inclui transporte, guia, entradas, almoço e kit.</div>`},
+
+ {id:"m6", aba:"neg", t:"Fundadores e transparência", h:`
+  ${FUND().map(f=>`<div class="dl"><span>${f.nome}</span><b>${f.rep}</b></div>`).join("")}
+  <p style="margin-top:10px">Dois colaboradores adicionais estão em avaliação, para definição entre entrada como fundadores ou permanência como colaboradores. Critério de entrada e divisão da margem a formalizar por escrito.</p>
+  <p class="lbl">Regra de transparência</p>
+  <ul>
+   <li>A margem de ${P.margemPct}% remunera o trabalho de estruturação e operação — não a condição de parceiro</li>
+   <li>Como parceiros, os fundadores são remunerados pela mesma tabela que todos os demais</li>
+   <li>A tabela de tarifas e a prestação de contas do fundo ficam abertas a todos os participantes</li>
+  </ul>`},
+
+ {id:"m7", aba:"neg", t:"Recebimento centralizado — para onde vai o dinheiro do pacote", h:`
+  <p>O pacote é vendido por um valor único, mas o dinheiro pertence a vários parceiros. Se um só CNPJ (ex.: a pousada) receber tudo como receita própria, <b>paga imposto sobre o valor cheio antes de repassar</b> — e a margem morre na burocracia. As quatro estruturas possíveis:</p>
+  <div class="dl"><span><b>1. CNPJ próprio do circuito — agência</b><span class="s">CNAE 7911-2/00 · Cadastur gratuito e obrigatório · Simples Nacional · recebe, emite nota ao turista e repassa contra nota/recibo de cada parceiro · estruturado como intermediação, o imposto tende a incidir só sobre a margem, não sobre o total</span></span><b>recomendada p/ lançamento</b></div>
+  <div class="dl"><span><b>2. Pousada recebe, com contrato de intermediação</b><span class="s">funciona já · serve para o piloto com volume baixo · sem contrato bem-feito, o fisco lê tudo como receita da pousada</span></span><b>só no piloto</b></div>
+  <div class="dl"><span><b>3. Split de pagamento</b><span class="s">gateway (ex.: Pagar.me, Asaas, Mercado Pago) divide automaticamente cada venda entre os CNPJs/contas dos parceiros no ato · cada um recebe direto a sua parte · elimina o "recebe e repassa"</span></span><b>avaliar junto com a 1</b></div>
+  <div class="dl"><span><b>4. Associação do circuito</b><span class="s">boa para gerir o fundo comum e captar apoio público · não combina com a margem dos fundadores · pode existir em paralelo, só para o fundo</span></span><b>fase 2</b></div>
+  <div class="note"><b>Importante:</b> isto é orientação de estrutura, não parecer contábil. A tarefa de 10/ago leva as quatro opções a um contador antes de qualquer abertura — e a escolha entra como <b>decisão 6</b> da reunião de 29/ago. Enquanto isso, o piloto pode rodar pela opção 2 com contrato simples entre os parceiros.</div>`},
+
+
+ /* ============ VENDAS E MARCA ============ */
+ {id:"s1", aba:"venda", t:"Canais de venda", h:`
+  <p><b>Presença digital própria</b> — Instagram e site do circuito, distintos do @descubra_barao, que segue parceiro institucional. Dois formatos: pacote fechado, com os quatro circuitos, e menu individual, item a item.</p>
+  <p><b>Distribuição para operadoras</b> — o projeto pronto é levado a operadoras de turismo, que revendem para agências. Canal de escala maior que a venda direta.</p>
+  <p><b>FAM Tours</b> — trazer agências e operadoras para viver a experiência completa antes de venderem o pacote. Ação de lançamento, prevista para novembro.</p>`},
+
+ {id:"s2", aba:"venda", t:"Identidade visual", h:`
+  <p>Logo, slogan e identidade visual do circuito — responsável: <b>Marta</b>.</p>
+  <p>Referência de marca a manter sempre que fizer sentido: a localização na <b>Serra do Espinhaço</b>, fio condutor geográfico que amarra os quatro circuitos a uma identidade regional maior.</p>
+  <div class="note">MVP: antes do lançamento pleno, testa-se a versão mínima do circuito que já consegue rodar, com grupos reais e ajuste de roteiro antes da divulgação ampla.</div>`},
+
+ {id:"s3", aba:"venda", t:"Portas institucionais já abertas", h:`
+  <div class="dl"><span><b>Corredores e Rotas</b><span class="s">programa da Vale · Barão de Cocais já é município confirmado</span></span></div>
+  <div class="dl"><span><b>CRER</b><span class="s">a maior rota de turismo religioso do Brasil · Cocais já tem página oficial</span></span></div>
+  <div class="dl"><span><b>@descubra_barao</b><span class="s">canal oficial do município · mais de 8 mil seguidores</span></span></div>
+  <div class="dl"><span><b>Cria.Forma</b><span class="s">Secult-MG · cursos gratuitos de roteiro e marketing digital</span></span></div>
+  <div class="dl"><span><b>Rota Gastronômica</b><span class="s">app da Estrada Real · o Circuito 2 é candidato natural</span></span></div>
+  <div class="note">Nenhuma delas precisa ser conquistada. Todas só precisam de contato.</div>`},
+
+ {id:"s4", aba:"venda", t:"Passaporte do Circuito de Cocais", h:`
+  <p>A pousada já é ponto oficial de carimbo do Passaporte da Estrada Real. A proposta é criar, em miniatura e complementar a ele, um <b>Passaporte do Circuito de Cocais</b>: um carimbo por circuito completado.</p>
+  <p>Quem completa os quatro ganha uma recompensa simbólica — kit cachoeira de brinde, desconto em bistrô, ou item de lembrança exclusivo.</p>
+  <div class="note">A mecânica de colecionar já é validada: viajantes relatam a expectativa do próximo carimbo como parte do prazer da viagem. Reforça diretamente o objetivo de estender a permanência média.</div>`},
+
+ {id:"s6", aba:"venda", t:"Plano de marketing digital — o caminho até a venda", h:`
+  <p class="lbl">Fase 1 · agosto-setembro — base orgânica</p>
+  <p>Briefing de público e mensagem · Instagram e site no ar · calendário de conteúdo (3 posts/semana: bastidores dos produtores, patrimônio, cachoeiras) · <b>banco de fotos e vídeos produzido no teste inaugural de 12/set</b>, que vira a matéria-prima de todos os anúncios.</p>
+  <p class="lbl">Fase 2 · outubro — teste pago pequeno</p>
+  <p>Campanha de microorçamento (R$ 10–15/dia) no Meta Ads durante o piloto, medindo custo por contato antes de investir de verdade. Público: raio de BH e cidades do trem (vale do aço), 30–55 anos, interesses em ecoturismo, viagem de fim de semana e turismo religioso.</p>
+  <p class="lbl">Fase 3 · novembro — lançamento</p>
+  <p><b>Google Ads</b> em rede de busca: quem procura "cachoeira perto de BH", "passeio fim de semana MG", "Estrada Real roteiro" já está querendo comprar — é o clique mais barato e mais quente. <b>Meta Ads</b> (Facebook/Instagram) com o vídeo do circuito para gerar desejo. Remarketing para quem visitou o site e não comprou.</p>
+  <div class="dl"><span>Orçamento sugerido nos 3 primeiros meses</span><b>R$ 600–900/mês</b></div>
+  <div class="dl"><span>Meta de custo por reserva no lançamento</span><b>até R$ 40</b></div>
+  <div class="note">Regra de ouro: anúncio leva para o site com botão de reserva direto no WhatsApp. Quanto menos cliques até o "quero reservar", mais barata fica cada venda. Todas as etapas estão como tarefas editáveis no cronograma.</div>`},
+
+ {id:"s7", aba:"venda", t:"Divulgação local e institucional", h:`
+  <p>Antes do turista de fora, quem valida o circuito é a própria região — e divulga de graça.</p>
+  <div class="dl"><span><b>Prefeitura / @descubra_barao</b><span class="s">repost oficial de todo lançamento + agenda conjunta de eventos</span></span></div>
+  <div class="dl"><span><b>CTCS e Secretaria de Turismo</b><span class="s">presença institucional, apoio em editais e sinalização</span></span></div>
+  <div class="dl"><span><b>Empresas locais</b><span class="s">Vale, Sicoob, comércio da sede — pacotes para funcionários e clientes</span></span></div>
+  <div class="dl"><span><b>Paróquias e CRER</b><span class="s">o Circuito 3 divulgado no calendário religioso da Estrada Real</span></span></div>
+  <div class="dl"><span><b>Rádios e jornais do vale do aço</b><span class="s">release no evento de abertura de novembro</span></span></div>
+  <div class="note">Cada apoio desses tem tarefa própria no cronograma, com responsável e prazo. Divulgação institucional não substitui o anúncio pago — ela dá credibilidade; o anúncio dá volume.</div>`},
+
+ {id:"s5", aba:"venda", t:"Lembranças e itens de venda", h:`
+  <ul>
+   <li>Ímã e chaveiro com motivo da Pedra Pintada ou do Barão</li>
+   <li>Carimbo exclusivo do Circuito de Cocais</li>
+   <li>Cartão-postal ilustrado dos atrativos</li>
+   <li>Mapa ilustrado do circuito</li>
+   <li>Camiseta e boné com a identidade visual</li>
+   <li>Réplica em miniatura do tacho de cobre</li>
+  </ul>`},
+
+ /* ============ CRONOGRAMA ============ */
+ {id:"g0", aba:"crono", t:"Visão geral do cronograma", h:`
+  <p>Datas reais, a partir de segunda-feira, 10 de agosto de 2026. Reunião do grupo: <b>sábado, 29 de agosto</b>. As tarefas abaixo são <b>editáveis</b> — toque em ✎ para ajustar quem, quando, onde e como, ou use ＋ para acrescentar tarefa nova em qualquer fase.</p>
+  <div class="dl"><span>Concluídas</span><b>${TAREFAS.filter(t=>t.status==="concluida").length} de ${TAREFAS.length}</b></div>
+  <div class="dl"><span>Em andamento</span><b>${TAREFAS.filter(t=>t.status==="andamento").length}</b></div>
+  <div class="dl"><span>Atrasadas</span><b>${TAREFAS.filter(tskAtrasada).length}</b></div>
+  <div class="no-print" style="margin-top:12px"><button class="btn b-sug" onclick="gerarRelatorioCrono()">⬇ Gerar relatório do cronograma</button></div>
+  <div class="note">Regra de trabalho: toda reunião termina com no máximo cinco tarefas, cada uma com um nome e uma data. A ata segue ao grupo em até duas horas.</div>
+  <div class="note">As tarefas detalhadas estão no calendário dinâmico abaixo — datas, responsáveis e status podem ser ajustados por qualquer fundador, com histórico registrado.</div>`},
+
+ {id:"gT", aba:"crono", t:"Calendário de tarefas — dinâmico", h: htmlTarefas() + (BLOCOS_ROTEIRO.some(id=>aprovadasDe(id).some(x=>x.tipo==="roteiro"))?`<div class="note">Há roteiro(s) com nova ordem já aprovada pelo grupo — o teste inaugural (12/set) deve seguir a versão aprovada, ver os boxes verdes nos blocos dos circuitos.</div>`:"")},
+
+ {id:"g4", aba:"crono", t:"Reunião de 29 de agosto — as seis decisões", h:`
+  <div class="dl"><span><b>1.</b> Aprovar o escopo — conectar e qualificar o que já existe</span></div>
+  <div class="dl"><span><b>2.</b> Aprovar o critério de participação, por escrito</span></div>
+  <div class="dl"><span><b>3.</b> Aprovar o fundo em ${P.fundoPct}% e a margem de ${P.margemPct}%, com a regra de transparência</span></div>
+  <div class="dl"><span><b>4.</b> Definir quem protocola o contato com o Corredores e Rotas, e até quando</span></div>
+  <div class="dl"><span><b>5.</b> Definir a data do teste inaugural e quem participa</span></div>
+  <div class="dl"><span><b>6.</b> Escolher a estrutura de recebimento do dinheiro dos pacotes (ver aba Modelo de Negócio), com base no retorno do contador</span></div>`},
+
+
+ /* ============ PENDÊNCIAS ============ */
+ /* ============ RISCOS E IMPACTOS ============ */
+ {id:"rk0", aba:"risco", t:"Como este registro funciona", h:`
+  <p>Todo risco identificado no projeto fica aqui, com <b>probabilidade</b>, <b>impacto</b>, <b>responsável</b> e <b>resposta planejada</b>. É a peça que faltava para o projeto ser gerenciável, e não só descrito.</p>
+  <p>Como qualquer outro bloco do sistema, cada item pode receber sugestão de qualquer pessoa e é decidido pelos fundadores — inclusive para <b>acrescentar risco novo</b>, mudar a classificação ou trocar o responsável.</p>
+  <div class="note">Um risco não é um problema. É algo que <i>pode</i> acontecer. Registrar não significa que vai dar errado — significa que, se der, já se sabe o que fazer e quem faz.</div>`},
+
+ {id:"rk1", aba:"risco", t:"Matriz de exposição", h:`
+  <p>Onde cada risco está posicionado. O canto superior esquerdo é o que exige atenção imediata.</p>
+  ${matrizRiscos()}
+  <div class="note">São ${RISCOS.length} riscos mapeados. ${RISCOS.filter(r=>cls(r.p)==="alta"&&cls(r.i)==="alta").length} estão em probabilidade alta com impacto alto.</div>`},
+
+ {id:"rk2", aba:"risco", t:"Financeiro e estratégico", h:`${htmlRiscos("Financeiro")}${htmlRiscos("Estratégico")}${htmlRiscos("Comercial")}`},
+ {id:"rk3", aba:"risco", t:"Operacional e segurança", h:`${htmlRiscos("Operacional")}${htmlRiscos("Segurança")}${htmlRiscos("Qualidade")}`},
+ {id:"rk4", aba:"risco", t:"Parceiros e governança", h:`${htmlRiscos("Parceiros")}${htmlRiscos("Governança")}`},
+ {id:"rk5", aba:"risco", t:"Ferramenta e cronograma", h:`${htmlRiscos("Ferramenta")}${htmlRiscos("Cronograma")}`},
+
+ {id:"rk6", aba:"risco", t:"Premissas e restrições", h:`
+  <div class="lbl">Premissas — o que estamos assumindo como verdadeiro</div>
+  <ul>
+   <li>Os 26 quartos da pousada permanecem disponíveis ao circuito</li>
+   <li>A situação junto ao IPHAN segue regularizada</li>
+   <li>Os parceiros mantêm os preços acordados na tabela de tarifas</li>
+   <li>A parada do trem em Barão de Cocais continua operando</li>
+   <li>O visitante médio permanece 2 noites</li>
+  </ul>
+  <div class="lbl" style="margin-top:14px">Restrições — limites que não se pode ultrapassar</div>
+  <ul>
+   <li>Máximo de ${P.grupoMax} pessoas por van, ${P.grupoMin} no mínimo por saída</li>
+   <li>A van da pousada não é licenciada para transporte remunerado — só apoio</li>
+   <li>A Cozinha Escola não funciona em fim de semana</li>
+   <li>Capacidade de ${P.suites*P.porSuite} pessoas/noite na hospedagem</li>
+   <li>Guias devem ser credenciados Cadastur</li>
+  </ul>
+  <div class="note">Se uma premissa cair, ela vira risco. É por isso que ficam registradas.</div>`},
+
+ {id:"p1", aba:"pend", t:"O que já está resolvido", h:`
+  <ul>
+   <li>Os dezesseis atrativos do levantamento original, em operação</li>
+   <li>Estrada de acesso às cachoeiras, sinalizada</li>
+   <li>Situação junto ao IPHAN consultada e regularizada</li>
+   <li>Visitação em funcionamento na Fazenda da Pedra Pintada</li>
+   <li>${P.suites} suítes e restaurante — cerca de ${c.cap} pessoas/noite</li>
+   <li>Rádio comunicador já adquirido</li>
+   <li>Emissão do Passaporte da Estrada Real</li>
+   <li>Os quatro circuitos desenhados e testáveis</li>
+  </ul>`},
+
+ {id:"p2", aba:"pend", t:"O que ainda falta", h:`
+  <ul>
+   <li>Totens interpretativos, sobretudo na Pedra Pintada</li>
+   <li>Contratação dos guias credenciados Cadastur</li>
+   <li>Ponto de apoio nas cachoeiras — banheiro, água, estacionamento</li>
+   <li>Tabela de tarifas fechada com cada parceiro</li>
+   <li>Marca, mapa e passaporte do circuito</li>
+   <li>Integração de conteúdo ao @descubra_barao</li>
+   <li>Padrão mínimo de atendimento e horário</li>
+   <li>Critério de participação por escrito</li>
+  </ul>`},
+
+ {id:"p3", aba:"pend", t:"Pendências em aberto", h:`
+  <div class="dl"><span><b>Guiagem na Pedra Pintada</b><span class="s">hoje feita pelos proprietários — definir como convive com o guia contratado</span></span></div>
+  <div class="dl"><span><b>Consumo de alimentos na trilha</b><span class="s">confirmar se há restrição fora da sede do sítio</span></span></div>
+  <div class="dl"><span><b>Kit Cachoeira nas projeções</b><span class="s">definir o % de visitantes que fazem os Circuitos 1 e 4</span></span></div>
+  <div class="dl"><span><b>Margem do grupo organizador</b><span class="s">só cobertura de custo, ou margem para o circuito como entidade</span></span></div>
+  <div class="dl"><span><b>Seguro avulso por evento</b><span class="s">decisão futura</span></span></div>
+  <div class="dl"><span><b>CTCS</b><span class="s">natureza da participação ainda não definida</span></span></div>
+  <div class="dl"><span><b>Eventos esportivos regionais</b><span class="s">aguardando calendário</span></span></div>
+  <div class="dl"><span><b>Experiências de bem-estar — Denise</b><span class="s">aguardando descrição da oferta</span></span></div>
+  <div class="dl"><span><b>Cavalo e Serra do Garimpo</b><span class="s">precisam de ficha técnica e teste inaugural</span></span></div>`},
+
+ {id:"p4", aba:"pend", t:"O que pedimos ao grupo", h:`
+  <ul>
+   <li>Corrigir qualquer informação errada — o levantamento é de campo</li>
+   <li>Apontar atrativos que ficaram de fora</li>
+   <li>Sugerir ajustes nos circuitos, horários e sequência</li>
+   <li>Indicar parceiros e produtores a convidar</li>
+   <li>Assumir, nominalmente, as ações ainda marcadas como a definir</li>
+  </ul>`}
+ ];
+}
+
+/* ---------- PARÂMETROS EDITÁVEIS ---------- */
+const PARAMS_UI = [
+  {g:"Gasto por visitante", its:[
+    ["entradas","Entradas nos atrativos","R$"],["produtores","Consumo com produtores","R$"],
+    ["bares","Bares e bistrôs","R$"],["hospedagem","Hospedagem — 2 noites","R$"]]},
+  {g:"Volume por fase", its:[
+    ["fase1","Fase 1 — visitantes/mês",""],["fase2","Fase 2 — visitantes/mês",""],["fase3","Fase 3 — visitantes/mês",""]]},
+  {g:"Modelo de preço", its:[
+    ["fundoPct","Retenção — fundo dos fundadores","%"],["margemPct","Margem dos fundadores no pacote","%"],
+    ["taxaFixaLocal","Taxa fixa por turista (local sem entrada)","R$"],
+    ["precoTabela","Preço de tabela ao turista","R$"],["guiaDia","Diária do guia (dia inteiro)","R$"],
+    ["cdTransporte","Transporte por pessoa","R$"],["cdAlmoco","Almoço por pessoa","R$"],
+    ["cdKit","Kit cachoeira no pacote","R$"],["c3Fixo","Circuito 3 — custo fixo/pessoa","R$"],
+    ["c3Guia","Circuito 3 — diária do guia","R$"]]},
+  {g:"Operação", its:[
+    ["grupoMin","Grupo mínimo",""],["grupoMax","Grupo máximo",""],
+    ["guiaMin","Guia — diária mínima","R$"],["guiaMax","Guia — diária máxima","R$"],
+    ["vanMin","Locação de van — mínima","R$"],["vanMax","Locação de van — máxima","R$"],
+    ["prov810","Provisão transporte 8–10","R$"],["prov1113","Provisão transporte 11–13","R$"]]},
+  {g:"Hospedagem", its:[
+    ["suites","Suítes para o circuito",""],["porSuite","Pessoas por suíte",""],
+    ["diariaCasal","Diária casal","R$"],["diariaInd","Diária individual","R$"],["diariaTri","Diária 3 pessoas","R$"]]},
+  {g:"Divisão por parceiro (por visitante)", its:[
+    ["pPedra","Fazenda da Pedra Pintada","R$"],["pCachoeiras","Queda do Véu + Leão","R$"],
+    ["pMuseu","Museu Fernando Toco","R$"],["pCachacaria","Cachaçaria","R$"],
+    ["pLaticinios","Laticínios Cocais","R$"],["pAroeira","Aroeira Apicultores","R$"],
+    ["pValeLua","Vale da Lua","R$"],["pOuroFino","Sítio Ouro Fino","R$"],["pBarApoio","Bar de apoio","R$"]]},
+  {g:"Kit Cachoeira", its:[["kitMin","Valor mínimo","R$"],["kitMax","Valor máximo","R$"]]}
+];
+
+/* =================== PERSISTÊNCIA =================== */
+async function initDados(){
+  const temCfg = FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey;
+  if(temCfg){
+    try{
+      const [{initializeApp}, fs] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = fs.getFirestore(app);
+      window._fs = fs;
+      usaFirebase = true;
+      fs.onSnapshot(fs.collection(db,"sugestoes"), snap=>{
+        sugestoes = snap.docs.map(d=>({id:d.id,...d.data()}));
+        render();
+      });
+      fs.onSnapshot(fs.doc(db,"config","geral"), d=>{
+        if(d.exists()){ const x=d.data(); P={...P_DEF,...(x.params||{})}; VERSAO=x.versao||3; MODO=x.modo||"coleta";
+          DECISOES = x.decisoes||{}; DESCARTES = x.descartes||{};
+          SENHAS = x.senhas||{}; EXTRAS = Array.isArray(x.extras)?x.extras:[];
+          if(x.colab) COLABORADORES = COLABORADORES.map(c=>({...c, ...(x.colab.find(y=>y.id===c.id)||{})}));
+          if(Array.isArray(x.tarefas) && x.tarefas.length) TAREFAS = migraTarefas(x.tarefas);
+          render(); }
+      });
+      return;
+    }catch(e){ console.warn("Firebase indisponível, usando modo local.",e); }
+  }
+  const L = JSON.parse(localStorage.getItem("cocais")||"{}");
+  sugestoes = L.sugestoes||[]; P = {...P_DEF,...(L.params||{})};
+  VERSAO = L.versao||3; MODO = L.modo||"coleta";
+  DECISOES = L.decisoes||{}; DESCARTES = L.descartes||{};
+  SENHAS = L.senhas||{}; EXTRAS = Array.isArray(L.extras)?L.extras:[];
+  if(L.colab) COLABORADORES = COLABORADORES.map(c=>({...c, ...(L.colab.find(x=>x.id===c.id)||{})}));
+  if(Array.isArray(L.tarefas) && L.tarefas.length) TAREFAS = migraTarefas(L.tarefas);
+}
+function salvarLocal(){
+  localStorage.setItem("cocais", JSON.stringify({sugestoes,params:P,versao:VERSAO,modo:MODO,decisoes:DECISOES,descartes:DESCARTES,colab:COLABORADORES,tarefas:TAREFAS,senhas:SENHAS,extras:EXTRAS}));
+}
+async function gravarSug(s){
+  if(usaFirebase){
+    const fs=window._fs; const {id,...d}=s;
+    try{
+      if(id && !String(id).startsWith("loc_")){
+        await fs.setDoc(fs.doc(db,"sugestoes",id),d);
+      } else {
+        const r = await fs.addDoc(fs.collection(db,"sugestoes"),d);
+        s.id = r.id;
+      }
+      /* Atualiza a lista local NA HORA — não espera o retorno da nuvem.
+         O onSnapshot depois sobrescreve com a versão oficial. */
+      const i = sugestoes.findIndex(x=>x.id===s.id);
+      if(i>=0) sugestoes[i]=s; else sugestoes.push(s);
+      render();
+    }catch(e){
+      console.error("Falha ao gravar no Firebase:",e);
+      alert("Não foi possível salvar na nuvem.\n\n"+(e.message||e)+"\n\nSua sugestão foi guardada neste aparelho. Verifique as regras do Firestore e a conexão.");
+      if(!s.id) s.id = "loc_"+Date.now()+Math.random().toString(36).slice(2,7);
+      const i = sugestoes.findIndex(x=>x.id===s.id);
+      if(i>=0) sugestoes[i]=s; else sugestoes.push(s);
+      salvarLocal(); render();
+    }
+  } else {
+    if(!s.id) s.id = "loc_"+Date.now()+Math.random().toString(36).slice(2,7);
+    const i = sugestoes.findIndex(x=>x.id===s.id);
+    if(i>=0) sugestoes[i]=s; else sugestoes.push(s);
+    salvarLocal(); render();
+  }
+}
+async function gravarSugEdit(s){ await gravarSug(s); }
+async function gravarConfig(){
+  if(usaFirebase){ const fs=window._fs; await fs.setDoc(fs.doc(db,"config","geral"),{params:P,versao:VERSAO,modo:MODO,decisoes:DECISOES,descartes:DESCARTES,colab:COLABORADORES,tarefas:TAREFAS,senhas:SENHAS,extras:EXTRAS}); }
+  else { salvarLocal(); render(); }
+}
+
+/* =================== LÓGICA DE APROVAÇÃO =================== */
+function statusDe(s){
+  const v = s.votos||{};
+  const total = FUND().length;
+  const maioria = Math.floor(total/2)+1;
+  const a = Object.values(v).filter(x=>x.d==="aprovar").length;
+  const r = Object.values(v).filter(x=>x.d==="rejeitar").length;
+  const d = Object.values(v).filter(x=>x.d==="adiar").length;
+  if(a>=maioria) return "apr";
+  if(r>=maioria) return "rej";
+  if(d>=maioria) return "adi";
+  /* Todos votaram e ninguém fez maioria: EMPATE — exige reavaliação */
+  if(Object.keys(v).length>=total && total>0) return "emp";
+  return "pend";
+}
+/* Empate: nada prossegue até virar aprovado, rejeitado ou adiado */
+function empatados(){ return sugestoes.filter(s=>statusDe(s)==="emp"); }
+function limparVotos(id){
+  const s = sugestoes.find(x=>x.id===id); if(!s) return;
+  s.votosAnteriores = [...(s.votosAnteriores||[]), {votos:{...(s.votos||{})}, quando:Date.now()}];
+  s.votos = {};
+  gravarSugEdit(s);
+}
+const DIAS = s => Math.floor((Date.now()-(s.criado||Date.now()))/86400000);
+const sugsDe = id => sugestoes.filter(s=>s.bloco===id);
+const ROT_ST = {pend:"aguardando",apr:"aprovada",adi:"adiada",rej:"rejeitada",emp:"empatada"};
+const ativas = id => sugsDe(id).filter(s=>statusDe(s)!=="rej");
+
+/* =================== RENDER =================== */
+function render(){
+  document.getElementById("modeBadge").textContent = MODO==="coleta"?"Modo Coleta":"Modo Controlado";
+  document.getElementById("modeBadge").className = "badge "+(MODO==="coleta"?"coleta":"ctrl");
+  document.getElementById("phVer").textContent = "Versão "+VERSAO;
+  document.getElementById("phData").textContent = new Date().toLocaleDateString("pt-BR");
+
+  const nAl = contaAlertas();
+  const nav = document.getElementById("nav");
+  nav.innerHTML = ABAS.map(a=>{
+    /* "Pessoas" é painel do coordenador; para os demais vira "Minha senha" */
+    const nomeAba = a.id==="gente" ? (ehCoordenador()?"Pessoas":"🔒 Minha senha") : a.nome;
+    const n = a.id==="alertas" ? nAl
+            : (a.id==="param"||a.id==="reg"||a.id==="gente") ? 0
+            : BLOCOS().filter(b=>b.aba===a.id).reduce((s,b)=>s+ativas(b.id).filter(x=>statusDe(x)==="pend").length,0);
+    const cls = (a.id===abaAtual?"on":"") + (a.id==="alertas"&&n?" alerta-tab":"");
+    return `<button class="${cls}" onclick="irPara('${a.id}')">${nomeAba}${n?` <span class="cnt">${n}</span>`:""}</button>`;
+  }).join("");
+
+  pintarEu();
+  renderAlertas();
+  const m = document.getElementById("main");
+  if(abaAtual==="alertas") return void(m.innerHTML = viewAlertas(nAl));
+  if(abaAtual==="param") return void(m.innerHTML = viewParams());
+  if(abaAtual==="reg")   return void(m.innerHTML = viewRegistro());
+  if(abaAtual==="gente") return void(m.innerHTML = viewGente());
+
+  const bl = BLOCOS().filter(b=>b.aba===abaAtual);
+  m.innerHTML = bl.map(b=>{
+    const sg = sugsDe(b.id), pend = sg.filter(s=>statusDe(s)==="pend").length;
+    return `<div class="blk" id="blk-${b.id}">
+      <div class="blk-h">
+        <h3>${b.t}</h3>
+        <button class="btn b-sug no-print" onclick="abrirSug('${b.id}','${b.t.replace(/'/g,"\\'")}')">✎ Sugerir${sg.length?` <span class="bcount">${sg.length}</span>`:""}</button>
+      </div>
+      <div class="blk-b">
+        ${b.h}
+        ${aprovadasDe(b.id).map(s=>boxAprovada(s)).join("")}
+        ${emDiscussaoDe(b.id).length?`<div class="lbl no-print" style="margin-top:16px">Em discussão <span class="cnt ${pend?"":"zero"}">${emDiscussaoDe(b.id).length}</span></div>`:""}
+        <span class="no-print">${emDiscussaoDe(b.id).map(s=>cardSug(s)).join("")}</span>
+      </div></div>`;
+  }).join("");
+}
+function irPara(a){ abaAtual=a; window.scrollTo(0,0); render(); }
+/* Vai direto ao bloco onde está a sugestão */
+function irParaBloco(bid){
+  /* Parâmetros vivem na aba "param", que não usa BLOCOS() */
+  if(String(bid).startsWith("param:")){
+    const chave = String(bid).slice(6);
+    abaAtual = "param"; window.scrollTo(0,0); render();
+    setTimeout(()=>{
+      const el = document.getElementById("prm-"+chave);
+      if(el){ el.scrollIntoView({behavior:"smooth", block:"center"});
+        el.style.outline = "3px solid var(--warn)"; el.style.outlineOffset = "3px";
+        setTimeout(()=>{ el.style.outline=""; el.style.outlineOffset=""; }, 3000); }
+    }, 120);
+    return;
+  }
+  const b = BLOCOS().find(x=>x.id===bid);
+  if(!b){ alert("Não encontrei este item. Ele pode ter sido removido."); return; }
+  abaAtual = b.aba; window.scrollTo(0,0); render();
+  setTimeout(()=>{
+    const el = document.getElementById("blk-"+bid);
+    if(el){ el.scrollIntoView({behavior:"smooth", block:"start"});
+      el.style.outline = "3px solid var(--warn)"; el.style.outlineOffset = "2px";
+      setTimeout(()=>{ el.style.outline=""; el.style.outlineOffset=""; }, 3000); }
+  }, 120);
+}
+/* Nome legível de qualquer bloco, inclusive parâmetros */
+function nomeBloco(bid){
+  if(String(bid).startsWith("param:")){
+    const chave = String(bid).slice(6);
+    for(const g of PARAMS_UI){ const it = g.its.find(x=>x[0]===chave); if(it) return it[1]; }
+    return chave;
+  }
+  const b = BLOCOS().find(x=>x.id===bid);
+  return b ? b.t : bid;
+}
+
+/* ============ SISTEMA DE ALERTAS ============
+   grande=true  → precisa de 3 cliques no X para sumir
+   grande=false → some no primeiro clique
+   Alertas de decisão pendente NÃO podem ser descartados (trava=true) */
+function alertaHTML({chave, cor, icone, titulo, texto, grande=false, trava=false, acao=""}){
+  const n = DESCARTES[chave]||0;
+  const need = grande?3:1;
+  if(!trava && n>=need) return "";
+  const rest = need-n;
+  const btn = trava ? ""
+    : `<button class="alert-x" title="Descartar" onclick="descartar('${chave}',${need})">✕${grande?` <small>${rest}</small>`:""}</button>`;
+  return `<div class="alert ${cor}"><span>${icone}</span><span><b>${titulo}</b>${texto}${acao?`<div style="margin-top:8px">${acao}</div>`:""}</span>${btn}</div>`;
+}
+function descartar(chave, need){
+  DESCARTES[chave] = (DESCARTES[chave]||0)+1;
+  const falta = need-DESCARTES[chave];
+  if(falta>0) alert(`Alerta de grande impacto.\nConfirme mais ${falta} vez(es) para descartar.`);
+  gravarConfig(); salvarLocal(); render();
+}
+
+function renderAlertas(){
+  const el = document.getElementById("alertas");
+  let h = "";
+
+  /* --- 1. EMPATE: trava, não descartável --- */
+  empatados().forEach(s=>{
+    const b = BLOCOS().find(x=>x.id===s.bloco);
+    h += alertaHTML({chave:"emp_"+s.id, cor:"r", icone:"⚖", trava:true,
+      titulo:"Votação empatada — reavaliação obrigatória",
+      texto:`"${(s.texto||"").slice(0,90)}" ${b?`(${b.t})`:""} — os fundadores votaram de forma diferente e não houve maioria. <b>Nada prossegue enquanto este item não for aprovado, rejeitado ou adiado.</b>`,
+      acao:`<button class="btn b-wait" onclick="reabrirVotacao('${s.id}')">↻ Reabrir votação</button>`});
+  });
+
+  /* --- 2. DECISÃO SOBRE COLABORADORES: grande impacto --- */
+  COLABORADORES.filter(c=>c.status==="avaliacao").forEach(c=>{
+    const d = DECISOES[c.id]||{votos:{}};
+    const nv = Object.keys(d.votos||{}).length;
+    h += alertaHTML({chave:"colab_"+c.id, cor:"y", icone:"👤", grande:true,
+      titulo:`Decisão pendente: ${c.nome} entra como fundador(a) ou permanece colaborador(a)?`,
+      texto:`Cada fundador vota separadamente, com justificativa obrigatória. ${nv} de ${FUND().length} já votaram. <b>Antes de votar, é obrigatório ler o modelo de operação proposto</b> — ele muda o que significa ser fundador.`,
+      acao:`<button class="btn b-sug" onclick="abrirBriefing('${c.id}')">Ler o modelo e votar</button>`});
+  });
+
+  /* --- 3. PROMOÇÃO APROVADA: confirmar no sistema --- */
+  COLABORADORES.filter(c=>c.status==="aprovado_pendente").forEach(c=>{
+    h += alertaHTML({chave:"promo_"+c.id, cor:"g", icone:"★", grande:true,
+      titulo:`${c.nome} foi aprovado(a) como fundador(a) — confirme no sistema`,
+      texto:`A votação aprovou a entrada de ${c.nome}. Ao confirmar, ele(a) passa a votar em todas as alterações e entra na divisão do fundo dos fundadores. <b>O quórum de decisão muda de ${FUND().length} para ${FUND().length+1} pessoas.</b>`,
+      acao:`<button class="btn b-ok" onclick="confirmarFundador('${c.id}')">✓ Confirmar como fundador(a)</button>`});
+  });
+
+  /* --- 3.5 SUGESTÕES AGUARDANDO DECISÃO --- */
+  const aguardando = sugestoes.filter(x=>statusDe(x)==="pend");
+  if(aguardando.length){
+    const lista = aguardando.slice(0,6).map(x=>{
+      return `<div style="padding:4px 0"><b>${esc(x.autor)}</b> em <i>${esc(nomeBloco(x.bloco))}</i>: ${esc((x.texto||"").slice(0,70))}${(x.texto||"").length>70?"…":""}
+        <button class="btn b-sug" style="padding:2px 8px;font-size:11px" onclick="irParaBloco('${x.bloco}')">ver e votar</button></div>`;
+    }).join("");
+    h += alertaHTML({chave:"pend_"+aguardando.length, cor:"y", icone:"🗳",
+      titulo:`${aguardando.length} sugestão(ões) aguardando decisão dos fundadores`,
+      texto: lista + (aguardando.length>6?`<div style="padding-top:4px">…e mais ${aguardando.length-6}.</div>`:"")});
+  }
+
+  /* --- 4. Alertas operacionais --- */
+  const rej = sugestoes.filter(s=>statusDe(s)==="rej").length;
+  const velhas = sugestoes.filter(s=>statusDe(s)==="pend").filter(s=>DIAS(s)>=7).length;
+  if(rej) h += alertaHTML({chave:"rej_"+rej, cor:"r", icone:"⚠",
+    titulo:"Edições não aprovadas, favor verificar",
+    texto:`${rej} sugestão(ões) foram rejeitadas. Estão arquivadas na aba Registro, com o motivo.`});
+  if(velhas) h += alertaHTML({chave:"velhas_"+velhas, cor:"y", icone:"⏳",
+    titulo:`${velhas} sugestão(ões) parada(s) há mais de 7 dias`,
+    texto:"Precisam de decisão dos fundadores."});
+  if(!usaFirebase) h += alertaHTML({chave:"firebase", cor:"b", icone:"💾", grande:true,
+    titulo:"Modo local — Firebase ainda não configurado",
+    texto:"As sugestões estão salvas só neste aparelho e <b>não são vistas pelas outras pessoas</b>. Enquanto isso não for resolvido, o sistema não funciona como ferramenta de grupo."});
+
+  /* Os alertas vivem só na aba Alertas — as demais telas ficam limpas */
+  const naAba = (abaAtual === "alertas");
+  el.innerHTML = naAba ? (h || `<div class="alert b"><span>✓</span><span><b>Nenhuma pendência no momento</b>Quando houver sugestão para votar ou decisão a tomar, aparece aqui.</span></div>`) : "";
+  ALERTAS_N = contaAlertas();
+}
+/* Quantas pendências existem — usado no crachá da aba */
+function contaAlertas(){
+  let n = empatados().length;
+  n += COLABORADORES.filter(c=>c.status==="avaliacao").length;
+  n += COLABORADORES.filter(c=>c.status==="aprovado_pendente").length;
+  n += sugestoes.filter(x=>statusDe(x)==="pend").length;
+  return n;
+}
+function reabrirVotacao(id){
+  if(!confirm("Reabrir a votação deste item?\n\nOs votos atuais serão arquivados e os fundadores votarão de novo.")) return;
+  limparVotos(id);
+}
+
+
+
+
+/* ============ ENTRAR NO SISTEMA ============
+   O usuário se identifica uma vez. Fundador passa a votar sem
+   redigitar senha. Visitante segue podendo sugerir.            */
+function ehFundador(){ return !!EU && FUND().some(f=>f.id===EU.id); }
+function souNome(){ return EU ? EU.nome : (localStorage.getItem("meuNome")||""); }
+
+function abrirLogin(){
+  if(EU){
+    mo().innerHTML = `
+      <h3>Você está no sistema</h3>
+      <div class="mh">Conectado como <b>${esc(EU.nome)}</b>${EU.rep?` — ${esc(EU.rep)}`:""}</div>
+      <div class="dl"><span>Permissão</span><b>${ehFundador()?"Fundador — vota nas decisões":"Colaborador — sugere, ainda não vota"}</b></div>
+      <div class="mrow">
+        <button class="btn b-out" onclick="fechar()">Continuar</button>
+        <button class="btn b-no" onclick="sair()">Sair</button>
+      </div>`;
+    ov().classList.add("on"); return;
+  }
+  const pessoas = TODOS();
+  mo().innerHTML = `
+    <h3>Entrar no sistema</h3>
+    <div class="mh">Identifique-se para votar nas decisões. Para apenas sugerir, não precisa entrar.</div>
+    <label>Quem é você?</label>
+    <select id="lQuem">${pessoas.map(p=>`<option value="${p.id}">${p.nome}${p.rep&&p.rep!=="a definir"?` — ${p.rep}`:""}</option>`).join("")}</select>
+    <label>Sua senha</label>
+    <input type="password" id="lSenha" placeholder="senha" onkeydown="if(event.key==='Enter')entrar()">
+    <div class="hint">As senhas estão listadas na aba <b>Pessoas</b>. Elas identificam quem decidiu o quê — não são segurança contra estranhos.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-ok" onclick="entrar()">Entrar</button>
+    </div>`;
+  ov().classList.add("on");
+}
+function entrar(){
+  const id = document.getElementById("lQuem").value;
+  const p = achaPessoa(id);
+  if(!p || document.getElementById("lSenha").value !== senhaDe(p)) return alert("Senha incorreta.");
+  EU = {id:p.id, nome:p.nome, rep:p.rep};
+  localStorage.setItem("euId", p.id);
+  localStorage.setItem("meuNome", p.nome);
+  fechar(); render();
+  alert(`Bem-vindo, ${p.nome}.\n\n${ehFundador()?"Você pode votar nas sugestões e decisões — sem precisar digitar a senha de novo.":"Você ainda não é fundador, então não vota nas decisões. Pode sugerir à vontade."}`);
+}
+function exigirLogin(){
+  fechar();
+  if(confirm("Para votar é preciso entrar no sistema com sua senha de fundador.\n\nEntrar agora?")) abrirLogin();
+}
+function sair(){ EU=null; localStorage.removeItem("euId"); fechar(); render(); }
+function restaurarSessao(){
+  const id = localStorage.getItem("euId");
+  if(!id) return;
+  const p = achaPessoa(id);
+  if(p) EU = {id:p.id, nome:p.nome, rep:p.rep};
+}
+function pintarEu(){
+  const b = document.getElementById("btnEu"); if(!b) return;
+  b.textContent = EU ? (ehFundador()?"👤 ":"○ ")+EU.nome.split(" ")[0] : "Entrar";
+  b.title = EU ? (ehFundador()?"Fundador — vota":"Colaborador — não vota") : "Entrar para votar";
+}
+
+/* ============ EDITAR / APAGAR A PRÓPRIA SUGESTÃO ============
+   Só é possível enquanto a sugestão está "aguardando".
+   Depois de votada, ela vira registro e não se mexe mais.        */
+function editarSug(id){
+  const s = sugestoes.find(x=>x.id===id);
+  if(!s) return alert("Sugestão não encontrada.");
+  if(statusDe(s)!=="pend") return alert("Esta sugestão já recebeu votos e não pode mais ser alterada.");
+  const ehNum = s.tipo==="numero";
+  const ehRot = s.tipo==="roteiro";
+  const ehTar = s.tipo==="tarefa";
+  mo().innerHTML = `
+    <h3>Editar sua sugestão</h3>
+    <div class="mh">${esc(nomeBloco(s.bloco))} · proposta por <b>${esc(s.autor)}</b></div>
+    <div class="sugexist"><b>Confirme que foi você quem sugeriu</b>
+      Digite o mesmo nome usado ao enviar. Sem senha: isto é boa-fé entre o grupo, não segurança.</div>
+    <label>Seu nome (o mesmo do envio)</label>
+    <input id="eNome" placeholder="${esc(s.autor)}">
+    ${ehNum?`<label>Novo valor</label>
+      <input id="eVal" type="number" step="0.01" value="${s.valor}">`:""}
+    ${ehRot?`<label>Paradas, na ordem — uma por linha</label>
+      <textarea id="eRota" style="min-height:110px">${esc((s.paradas||[]).join("\n"))}</textarea>`:""}
+    ${ehTar?`<label>Ação / tarefa</label><input id="eAcao" value="${esc(s.acao||"").replace(/"/g,"&quot;")}">
+      <label>Responsável</label><input id="eResp" value="${esc(s.resp||"").replace(/"/g,"&quot;")}">
+      <label>Prazo</label><input id="ePrazo" value="${esc(s.prazo||"").replace(/"/g,"&quot;")}">`:""}
+    ${(!ehNum&&!ehRot&&!ehTar)?`<label>O que você propõe?</label>
+      <textarea id="eTexto" style="min-height:80px">${esc(s.texto||"")}</textarea>`:""}
+    <label>Justificativa</label>
+    <textarea id="eJust" style="min-height:70px">${esc(s.justificativa||"")}</textarea>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-ok" onclick="salvarEdicaoSug('${id}')">Salvar alteração</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+async function salvarEdicaoSug(id){
+  const s = sugestoes.find(x=>x.id===id); if(!s) return;
+  if(statusDe(s)!=="pend") return alert("Esta sugestão já recebeu votos e não pode mais ser alterada.");
+  const nome = document.getElementById("eNome").value.trim();
+  if(nome.toLowerCase() !== String(s.autor||"").toLowerCase())
+    return alert(`O nome não confere.\n\nDigite exatamente: ${s.autor}`);
+  const just = document.getElementById("eJust").value.trim();
+  if(!just) return alert("A justificativa é obrigatória.");
+
+  if(s.tipo==="numero"){
+    const v = document.getElementById("eVal").value;
+    if(v==="") return alert("Informe o novo valor.");
+    const lbl = nomeBloco(s.bloco);
+    s.valor = Number(v);
+    s.texto = `${lbl}: de ${P[s.chave]} para ${v}`;
+    s.impacto = calcImpacto(s.chave, v).replace(/<div class="impact">|<\/div>/g,"");
+  } else if(s.tipo==="roteiro"){
+    const paradas = document.getElementById("eRota").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    if(paradas.length<2) return alert("Informe pelo menos 2 paradas, uma por linha.");
+    s.paradas = paradas;
+    s.texto = "Nova ordem de paradas: "+paradas.join(" → ");
+  } else if(s.tipo==="tarefa"){
+    const acao=document.getElementById("eAcao").value.trim();
+    const resp=document.getElementById("eResp").value.trim();
+    const prazo=document.getElementById("ePrazo").value.trim();
+    if(!acao||!resp||!prazo) return alert("Preencha ação, responsável e prazo.");
+    s.acao=acao; s.resp=resp; s.prazo=prazo;
+    s.texto = `Tarefa: ${acao} — ${resp} — ${prazo}`;
+  } else {
+    const t = document.getElementById("eTexto").value.trim();
+    if(!t) return alert("Escreva a sugestão.");
+    s.texto = t;
+  }
+  s.justificativa = just;
+  s.editadoEm = Date.now();
+  await gravarSug(s);
+  fechar();
+}
+
+async function apagarSug(id){
+  const s = sugestoes.find(x=>x.id===id);
+  if(!s) return alert("Sugestão não encontrada.");
+  if(statusDe(s)!=="pend") return alert("Esta sugestão já recebeu votos e não pode mais ser apagada.\n\nPeça aos fundadores para rejeitá-la, assim o motivo fica registrado.");
+  const nome = prompt(`Para apagar, digite o nome de quem enviou:\n\n"${s.autor}"`);
+  if(nome===null) return;
+  if(String(nome).trim().toLowerCase() !== String(s.autor||"").toLowerCase())
+    return alert("O nome não confere. Nada foi apagado.");
+  if(!confirm("Apagar esta sugestão definitivamente?\n\nEsta ação não pode ser desfeita.")) return;
+  if(usaFirebase && !String(id).startsWith("loc_")){
+    try{ const fs=window._fs; await fs.deleteDoc(fs.doc(db,"sugestoes",id)); }
+    catch(e){ return alert("Não foi possível apagar na nuvem.\n\n"+(e.message||e)); }
+  }
+  sugestoes = sugestoes.filter(x=>x.id!==id);
+  salvarLocal(); render();
+}
+
+/* ============ FORMATO PADRÃO DE ALTERAÇÕES APROVADAS ============
+   Sugestão aprovada deixa de ser "cartão de discussão" e entra no
+   conteúdo do bloco com a MESMA formatação visual do sistema.       */
+function boxAprovada(s){
+  const quando = new Date(s.criado).toLocaleDateString("pt-BR");
+  if(s.tipo==="roteiro" && Array.isArray(s.paradas) && s.paradas.length){
+    const linhas = s.paradas.map((x,i)=>{
+      const t = /pousada/i.test(x) ? `<span class="p">${esc(x)}</span>` : esc(x);
+      return i===0 ? t : "↓ "+t;
+    }).join("<br>");
+    return `<div class="apv"><div class="apv-h">✓ Roteiro aprovado pelo grupo</div>
+      <div class="seq">${linhas}</div>
+      <div class="apv-meta">Proposto por ${esc(s.autor)} · aprovado em votação · ${quando}</div></div>`;
+  }
+  if(s.tipo==="tarefa"){
+    return `<div class="apv"><div class="apv-h">✓ Tarefa aprovada no cronograma</div>
+      <div class="dl"><span>${esc(s.acao)}<span class="s">${esc(s.resp)}</span></span><b>${esc(s.prazo)}</b></div>
+      <div class="apv-meta">Proposto por ${esc(s.autor)} · aprovado em votação · ${quando}</div></div>`;
+  }
+  if(s.tipo==="numero"){
+    return `<div class="apv"><div class="apv-h">✓ Valor aprovado</div>
+      <div>${esc(s.texto)}</div>
+      <div class="apv-meta">Proposto por ${esc(s.autor)} · ${quando} · aplicado na próxima linha de base</div></div>`;
+  }
+  return `<div class="apv"><div class="apv-h">✓ Alteração aprovada</div>
+    <div>${esc(s.texto)}</div>
+    <div class="apv-meta">Proposto por ${esc(s.autor)} · ${quando}</div></div>`;
+}
+const aprovadasDe = id => sugsDe(id).filter(s=>statusDe(s)==="apr");
+const emDiscussaoDe = id => sugsDe(id).filter(s=>statusDe(s)!=="apr");
+
+function cardSug(s){
+  const st = statusDe(s), v = s.votos||{};
+  const rot = {pend:"Aguardando",apr:"Aprovada",adi:"Adiada",rej:"Rejeitada",emp:"Empatada"}[st] || "Aguardando";
+  const dias = DIAS(s);
+  const votos = FUND().map(f=>{
+    const x = v[f.id];
+    const cls = x? (x.d==="aprovar"?"a":x.d==="adiar"?"d":"r") : "";
+    const ic = x? (x.d==="aprovar"?"✓":x.d==="adiar"?"⏸":"✕") : "○";
+    return `<span class="vote ${cls}">${ic} ${f.nome.split(" ")[0]}</span>`;
+  }).join("");
+  const ehAutor = FUND().some(f=>f.nome.toLowerCase()===String(s.autor||"").toLowerCase());
+  return `<div class="sg ${st}">
+    <div class="who"><b>${esc(s.autor)}</b> ${ehAutor?'<span class="pill" style="font-size:10px">fundador · autor</span>':""} · há ${dias===0?"menos de 1 dia":dias+" dia(s)"}${s.editadoEm?' <span class="pill" style="font-size:10px">editada</span>':""}
+      <span class="st ${st}" style="float:right">${rot}</span></div>
+    ${s.justificativa?`<div class="just">Justificativa: ${esc(s.justificativa)}</div>`:""}
+    <div class="txt">${esc(s.texto)}</div>
+    ${s.impacto?`<div class="impact">${s.impacto}</div>`:""}
+    <div class="votes">${votos}</div>
+    ${st==="rej"&&s.motivo?`<div class="just" style="margin-top:7px">Motivo da rejeição: ${esc(s.motivo)}</div>`:""}
+    ${st==="emp"?`<div class="just" style="margin-top:7px;background:#FCE9E7;border-color:#D9A39C;color:#7A1B14"><b>Votação empatada.</b> Ninguém fez maioria — o item precisa ser reavaliado pelo grupo. Reabra a votação pela aba ⚠ Alertas.</div>`:""}
+    ${st!=="rej"?`<div class="acts no-print"><button class="btn b-ok" onclick="votar('${s.id}','aprovar')">✓ Aprovar</button>
+      <button class="btn b-wait" onclick="votar('${s.id}','adiar')">⏸ Adiar</button>
+      <button class="btn b-no" onclick="votar('${s.id}','rejeitar')">✕ Rejeitar</button></div>`:""}
+    ${st==="pend"?`<div class="acts no-print" style="margin-top:6px;border-top:1px dashed var(--line);padding-top:8px">
+      <span style="font-size:11px;color:var(--muted);align-self:center;margin-right:auto">Foi você quem sugeriu?</span>
+      <button class="btn b-out" onclick="editarSug('${s.id}')">✎ Editar</button>
+      <button class="btn b-out" onclick="apagarSug('${s.id}')">🗑 Apagar</button></div>`:""}
+  </div>`;
+}
+const esc = t => String(t||"").replace(/[<>&]/g,x=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[x]));
+
+/* =================== MODAIS =================== */
+const ov = () => document.getElementById("ov");
+const mo = () => document.getElementById("mo");
+function fechar(){ ov().classList.remove("on"); }
+ov().addEventListener("click", e=>{ if(e.target===ov()) fechar(); });
+
+const BLOCOS_ROTEIRO = ["c1","c2","c3","c4"];
+const BLOCOS_CRONO = ["gT","g0","g4"];
+function abrirSug(bloco, titulo){
+  const ehCirc = BLOCOS_ROTEIRO.includes(bloco);
+  const ehCrono = BLOCOS_CRONO.includes(bloco);
+  const jaTem = sugsDe(bloco);
+  document.getElementById("mo").innerHTML = `
+    <h3>Sugerir alteração</h3>
+    <div class="mh">${titulo}</div>
+    ${jaTem.length?`<div class="sugexist">
+      <b>⚠ Já existe ${jaTem.length} sugestão(ões) neste item</b>
+      ${jaTem.map(x=>`<div class="li">${esc(x.autor)} — ${esc((x.texto||"").slice(0,80))}${(x.texto||"").length>80?"…":""} <i>(${ROT_ST[statusDe(x)]})</i></div>`).join("")}
+      <div class="li" style="border:0;padding-top:6px">Você pode acrescentar a sua — várias pessoas podem sugerir no mesmo ponto.</div>
+    </div>`:""}
+    <label>Seu nome</label>
+    <input id="sAutor" placeholder="Como você quer ser identificado" value="${localStorage.getItem("meuNome")||""}">
+    ${ehCirc?`<label>Tipo de sugestão</label>
+    <select id="sTipo" onchange="trocaTipoSug(this.value)">
+      <option value="texto">Texto livre — comentário ou ajuste</option>
+      <option value="roteiro">Nova ordem de paradas do circuito</option>
+    </select>`:""}
+    ${ehCrono?`<label>Tipo de sugestão</label>
+    <select id="sTipo" onchange="trocaTipoSug(this.value)">
+      <option value="texto">Texto livre — comentário ou ajuste</option>
+      <option value="tarefa">Alterar ou adicionar tarefa (ação · responsável · prazo)</option>
+    </select>`:""}
+    <div id="txtArea">
+      <label>O que você propõe?</label>
+      <textarea id="sTexto" placeholder="Escreva a alteração ou o acréscimo que você sugere para este ponto"></textarea>
+    </div>
+    ${ehCirc?`<div id="rotArea" style="display:none">
+      <label>Paradas, na ordem — uma por linha</label>
+      <textarea id="sRota" style="min-height:110px" oninput="rotaPreview()" placeholder="Pousada das Cores
+Fazenda da Pedra Pintada
+Queda do Véu
+Cachoeira do Leão
+Pousada das Cores"></textarea>
+      <div id="rotPrev"></div>
+      <div class="hint">Use as setas ↑ ↓ para reordenar sem digitar. Se aprovada, a nova ordem entra no bloco com a mesma formatação visual dos roteiros do sistema — sem quebrar o padrão.</div>
+    </div>`:""}
+    ${ehCrono?`<div id="tarArea" style="display:none">
+      <label>Ação / tarefa</label>
+      <input id="sAcao" placeholder="Ex.: Fechar a tabela de tarifas">
+      <label>Responsável</label>
+      <input id="sResp" placeholder="Ex.: Coordenação / Marta">
+      <label>Prazo</label>
+      <input id="sPrazo" placeholder="Ex.: 21/ago ou 2ª quinz.">
+      <div class="hint">Se aprovada, a tarefa entra no cronograma com a mesma formatação das demais linhas — ação, responsável e prazo.</div>
+    </div>`:""}
+    <label>Por quê? <span style="color:var(--terra)">*</span></label>
+    <textarea id="sJust" style="min-height:70px" placeholder="A justificativa ajuda os fundadores a decidirem. É obrigatória."></textarea>
+    <div class="hint">Sua sugestão fica visível a todos e precisa da aprovação da maioria dos fundadores (${Math.floor(FUND().length/2)+1} de ${FUND().length}) para valer.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-sug" onclick="enviarSug('${bloco}')">Enviar sugestão</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+/* Alterna os formulários por tipo de sugestão (texto | roteiro | tarefa) */
+function trocaTipoSug(v){
+  const rot = document.getElementById("rotArea");
+  const tar = document.getElementById("tarArea");
+  const txt = document.getElementById("txtArea");
+  if(rot) rot.style.display = v==="roteiro" ? "block" : "none";
+  if(tar) tar.style.display = v==="tarefa"  ? "block" : "none";
+  if(txt) txt.style.display = (v==="roteiro"||v==="tarefa") ? "none" : "block";
+  if(v==="roteiro") rotaPreview();
+}
+/* Reordenação de paradas com setas — amigável no celular */
+function rotaLinhas(){
+  const el = document.getElementById("sRota");
+  return el ? el.value.split("\n").map(x=>x.trim()).filter(Boolean) : [];
+}
+function rotaPreview(){
+  const el = document.getElementById("rotPrev"); if(!el) return;
+  const L = rotaLinhas();
+  el.innerHTML = L.length<2 ? "" : L.map((x,i)=>`<div class="dl"><span>${i+1}. ${esc(x)}</span><b>
+    <button class="btn b-out" style="padding:2px 9px" ${i===0?"disabled":""} onclick="rotaMove(${i},-1)">↑</button>
+    <button class="btn b-out" style="padding:2px 9px" ${i===L.length-1?"disabled":""} onclick="rotaMove(${i},1)">↓</button></b></div>`).join("");
+}
+function rotaMove(i,d){
+  const L = rotaLinhas(); const j = i+d;
+  if(j<0 || j>=L.length) return;
+  [L[i],L[j]] = [L[j],L[i]];
+  document.getElementById("sRota").value = L.join("\n");
+  rotaPreview();
+}
+
+async function enviarSug(bloco){
+  const autor = document.getElementById("sAutor").value.trim();
+  const just  = document.getElementById("sJust").value.trim();
+  if(!autor) return alert("Coloque seu nome.");
+  if(!just)  return alert("A justificativa é obrigatória.");
+  const tipoEl = document.getElementById("sTipo");
+  const ehRoteiro = tipoEl && tipoEl.value==="roteiro";
+  const ehTarefa  = tipoEl && tipoEl.value==="tarefa";
+  let payload;
+  if(ehTarefa){
+    const acao  = document.getElementById("sAcao").value.trim();
+    const resp  = document.getElementById("sResp").value.trim();
+    const prazo = document.getElementById("sPrazo").value.trim();
+    if(!acao)  return alert("Descreva a ação/tarefa.");
+    if(!resp)  return alert("Informe o responsável.");
+    if(!prazo) return alert("Informe o prazo.");
+    payload = {bloco, autor, tipo:"tarefa", acao, resp, prazo,
+      texto:`Tarefa: ${acao} — ${resp} — ${prazo}`, justificativa:just, votos:{}, criado:Date.now()};
+  } else if(ehRoteiro){
+    const paradas = document.getElementById("sRota").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    if(paradas.length<2) return alert("Informe pelo menos 2 paradas, uma por linha.");
+    payload = {bloco, autor, tipo:"roteiro", paradas,
+      texto:"Nova ordem de paradas: "+paradas.join(" → "), justificativa:just, votos:{}, criado:Date.now()};
+  } else {
+    const texto = document.getElementById("sTexto").value.trim();
+    if(!texto) return alert("Escreva a sugestão.");
+    payload = {bloco, autor, texto, justificativa:just, votos:{}, criado:Date.now(), tipo:"texto"};
+  }
+  localStorage.setItem("meuNome",autor);
+  await gravarSug(payload);
+  fechar();
+}
+
+function votar(id, decisao){
+  const s = sugestoes.find(x=>x.id===id); if(!s) return;
+  if(EU && !ehFundador()){
+    return alert(`${EU.nome}, só fundadores votam nas sugestões.\n\nSua entrada como fundador(a) ainda está em decisão pelo grupo.`);
+  }
+  if(!EU){
+    fechar();
+    if(confirm("Para votar é preciso entrar no sistema com sua senha de fundador.\n\nEntrar agora?")) abrirLogin();
+    return;
+  }
+  document.getElementById("mo").innerHTML = `
+    <h3>${decisao==="aprovar"?"Aprovar":decisao==="adiar"?"Adiar":"Rejeitar"} sugestão</h3>
+    <div class="mh">Votando como <b>${esc(EU.nome)}</b> · maioria (${Math.floor(FUND().length/2)+1} de ${FUND().length}) decide.</div>
+    <div class="sugexist" style="background:#EDF1EA;border-color:#9CB89C;color:#2B3A20">
+      ${esc((s.texto||"").slice(0,140))}${(s.texto||"").length>140?"…":""}
+    </div>
+    ${decisao==="rejeitar"?`<label>Motivo da rejeição</label><textarea id="vMotivo" style="min-height:70px" placeholder="Fica registrado no arquivo, para não voltar a mesma discussão"></textarea>`:""}
+    <label>Confirme sua senha para registrar o voto</label>
+    <input type="password" id="vSenha" placeholder="senha de ${esc(EU.nome.split(" ")[0])}" onkeydown="if(event.key==='Enter')confirmarVoto('${id}','${decisao}')">
+    <div class="hint">A senha é pedida a cada voto — assim ninguém vota no lugar de outro em aparelho compartilhado.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn ${decisao==="aprovar"?"b-ok":decisao==="adiar"?"b-wait":"b-no"}" onclick="confirmarVoto('${id}','${decisao}')">Confirmar</button>
+    </div>`;
+  ov().classList.add("on");
+}
+async function confirmarVoto(id, decisao){
+  if(!EU || !ehFundador()) return alert("Entre no sistema como fundador para votar.");
+  /* Senha exigida a cada voto — protege aparelho compartilhado e sessão aberta */
+  const p = achaPessoa(EU.id);
+  const campo = document.getElementById("vSenha");
+  if(!campo || campo.value !== senhaDe(p)){
+    if(campo){ campo.value=""; }
+    return alert("Senha incorreta. O voto não foi registrado.");
+  }
+  const qid = EU.id;
+  const s = sugestoes.find(x=>x.id===id);
+  s.votos = s.votos||{};
+  s.votos[qid] = {d:decisao, quando:Date.now()};
+  const mo = document.getElementById("vMotivo");
+  if(mo && mo.value.trim()) s.motivo = mo.value.trim();
+  const antes = statusDe({votos:{...s.votos}});
+  await gravarSug(s);
+  if(statusDe(s)==="apr"){ VERSAO = VERSAO; await gravarConfig(); }
+  fechar();
+  if(statusDe(s)==="apr") alert("Sugestão aprovada. Ela passa a valer para o projeto.");
+  if(statusDe(s)==="rej") alert("Sugestão rejeitada e arquivada na aba Registro.");
+}
+
+/* =================== ABA PARÂMETROS =================== */
+
+function viewAlertas(n){
+  return `<div class="blk"><div class="blk-h"><h3>Central de pendências</h3></div><div class="blk-b">
+    <p>Tudo que precisa de decisão do grupo aparece <b>aqui e só aqui</b> — as demais abas ficam limpas para trabalhar sem interrupção.</p>
+    <div class="dl"><span>Pendências abertas agora</span><b>${n}</b></div>
+    <div class="note">Você não precisa decidir na hora. Pode continuar navegando pelo sistema e voltar a esta aba quando quiser resolver.</div>
+  </div></div>`;
+}
+
+function viewParams(){
+  const c = C();
+  return `<div class="warnbox"><b>Esta é a fonte única dos números.</b> Tudo no sistema é calculado a partir daqui. Alterou aqui, muda em todas as abas e no PDF — automaticamente.</div>
+  <div class="blk"><div class="blk-h"><h3>Resultado atual</h3></div><div class="blk-b">
+    <div class="dl"><span>Gasto por visitante</span><b>${br(c.g)}</b></div>
+    <div class="dl"><span>Fase 1 / ano</span><b>${mil(c.fase(P.fase1).ano)}</b></div>
+    <div class="dl"><span>Fase 2 / ano</span><b>${mil(c.fase(P.fase2).ano)}</b></div>
+    <div class="dl"><span>Fase 3 / ano</span><b>${mil(c.fase(P.fase3).ano)}</b></div>
+    <div class="dl"><span>Total movimentado (Fase 2)</span><b>${br(c.total)}</b></div>
+    <div class="dl"><span>Preço net · grupo de 10</span><b>${br2(c.dia(10).net)}</b></div>
+    <div class="dl"><span>Retorno por fundador (Fase 2)</span><b>${br(c.retorno(P.fase2).cada)}/ano</b></div>
+  </div></div>
+  ${PARAMS_UI.map(g=>`<div class="blk"><div class="blk-h"><h3>${g.g}</h3></div><div class="blk-b">
+    ${g.its.map(([k,l,u])=>{
+      const sgs = sugsDe("param:"+k);
+      const disc = sgs.filter(x=>statusDe(x)!=="apr");
+      return `<div class="prm" id="prm-${k}">
+        <div class="prm-top">
+          <span class="pl">${l}</span>
+          <span class="pv">${u==="R$"?br(P[k]):P[k]+(u==="%"?"%":"")}</span>
+          <button class="btn b-out no-print" onclick="sugerirNum('${k}','${l.replace(/'/g,"\\'")}')">✎ Sugerir mudança${sgs.length?` <span class="bcount" style="background:rgba(0,0,0,.09)">${sgs.length}</span>`:""}</button>
+        </div>
+        ${aprovadasDe("param:"+k).map(x=>boxAprovada(x)).join("")}
+        ${disc.length?`<div class="lbl no-print" style="margin-top:12px">Em discussão <span class="cnt ${disc.filter(x=>statusDe(x)==="pend").length?"":"zero"}">${disc.length}</span></div>
+          <span class="no-print">${disc.map(x=>cardSug(x)).join("")}</span>`:""}
+      </div>`;
+    }).join("")}
+  </div></div>`).join("")}`;
+}
+function sugerirNum(chave, label){
+  const jaTem = sugsDe("param:"+chave);
+  document.getElementById("mo").innerHTML = `
+    <h3>Sugerir novo valor</h3>
+    <div class="mh">${label} — hoje: <b>${P[chave]}</b></div>
+    ${jaTem.length?`<div class="sugexist">
+      <b>⚠ Já existe ${jaTem.length} sugestão(ões) para este valor</b>
+      ${jaTem.map(x=>`<div class="li">${esc(x.autor)} — ${esc(x.texto||"")} <i>(${ROT_ST[statusDe(x)]})</i></div>`).join("")}
+      <div class="li" style="border:0;padding-top:6px">Você pode acrescentar a sua — várias pessoas podem sugerir no mesmo ponto.</div>
+    </div>`:""}
+    <label>Seu nome</label>
+    <input id="sAutor" value="${localStorage.getItem("meuNome")||""}">
+    <label>Novo valor</label>
+    <input id="sVal" type="number" step="0.01" value="${P[chave]}" oninput="previa('${chave}')">
+    <div id="prev"></div>
+    <label>Por quê? <span style="color:var(--terra)">*</span></label>
+    <textarea id="sJust" style="min-height:70px" placeholder="Justificativa obrigatória"></textarea>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-sug" onclick="enviarNum('${chave}','${label.replace(/'/g,"\\'")}')">Enviar sugestão</button>
+    </div>`;
+  ov().classList.add("on"); previa(chave);
+}
+function calcImpacto(chave, val){
+  const antes = C(), old = P[chave];
+  P[chave] = Number(val); const dep = C(); P[chave] = old;
+  const L = [
+    ["Gasto por visitante", br(antes.g), br(dep.g)],
+    ["Fase 2 por ano", mil(antes.fase(P.fase2).ano), mil(dep.fase(P.fase2).ano)],
+    ["Total movimentado", br(antes.total), br(dep.total)],
+    ["Preço net · grupo 10", br2(antes.dia(10).net), br2(dep.dia(10).net)],
+    ["Retorno por fundador", br(antes.retorno(P.fase2).cada), br(dep.retorno(P.fase2).cada)]
+  ].filter(x=>x[1]!==x[2]);
+  if(!L.length) return `<div class="impact">Sem impacto em outros números.</div>`;
+  return `<div class="impact"><b>Se aprovado, muda também:</b><br>${L.map(x=>`${x[0]}: ${x[1]} → <b>${x[2]}</b>`).join("<br>")}</div>`;
+}
+function previa(chave){
+  document.getElementById("prev").innerHTML = calcImpacto(chave, document.getElementById("sVal").value);
+}
+async function enviarNum(chave, label){
+  const autor = document.getElementById("sAutor").value.trim();
+  const val = document.getElementById("sVal").value;
+  const just = document.getElementById("sJust").value.trim();
+  if(!autor) return alert("Coloque seu nome.");
+  if(!just) return alert("A justificativa é obrigatória.");
+  localStorage.setItem("meuNome",autor);
+  await gravarSug({bloco:"param:"+chave, autor, tipo:"numero", chave, valor:Number(val),
+    texto:`${label}: de ${P[chave]} para ${val}`, justificativa:just,
+    impacto: calcImpacto(chave,val).replace(/<div class="impact">|<\/div>/g,""),
+    votos:{}, criado:Date.now()});
+  fechar();
+}
+
+
+/* ============ MODELO DE OPERAÇÃO — BRIEFING OBRIGATÓRIO ============ */
+function calcFundoFundadores(){
+  const f = P.fundoPct/100, teto = P.taxaFixaLocal, menor = P.regraTaxa==="menor";
+  const comEntrada = [["Fazenda da Pedra Pintada",P.pPedra],["Queda do Véu + Leão",P.pCachoeiras],["Museu Fernando Toco",P.pMuseu]];
+  const semEntrada = [["Cachaçaria",P.pCachacaria],["Laticínios Cocais",P.pLaticinios],["Aroeira Apicultores",P.pAroeira],
+                      ["Vale da Lua",P.pValeLua],["Sítio Ouro Fino",P.pOuroFino],["Bar de apoio",P.pBarApoio]];
+  const linhasE = comEntrada.map(([n,v])=>[n,v,v*f]);
+  const linhasC = semEntrada.map(([n,v])=>{ const pct=v*f; return [n,v,menor?Math.min(teto,pct):Math.max(teto,pct), pct]; });
+  const totE = linhasE.reduce((a,x)=>a+x[2],0);
+  const totC = linhasC.reduce((a,x)=>a+x[2],0);
+  return {linhasE, linhasC, totE, totC, porVisitante: totE+totC, teto, menor};
+}
+function htmlModeloOperacao(){
+  const k = calcFundoFundadores();
+  const porVis = k.porVisitante;
+  const f2 = P.fase2;
+  const margemAno = C().retorno(f2).ano;
+  const fundoAno = porVis*f2*12;
+  return `
+  <div class="warnbox"><b>Modelo de operação proposto.</b> Leia antes de votar. Este modelo define o que significa ser fundador — e é sobre isso que o voto decide.</div>
+
+  <p><b>1. Fundo dos fundadores.</b> O projeto prevê um fundo financeiro dos fundadores do circuito. Desse fundo saem os gastos de <b>implementação, divulgação e demais custos</b> que são responsabilidade dos organizadores fundadores. <b>O que sobrar, depois desses gastos, é dividido entre os fundadores.</b></p>
+
+  <p><b>2. De onde vem o dinheiro do fundo.</b> Cada local do circuito contribui com a retenção de <b>${P.fundoPct}%</b> sobre o valor que ele cobra <u>pela visitação ou uso do seu espaço</u> — a entrada do turista. <b>Não incide sobre o consumo</b> feito no local.</p>
+
+  <p><b>3. Locais que não cobram entrada.</b> Se o local não cobra entrada e vende produtos ou serviços ao turista, aplica-se a taxa fixa de <b>R$ ${P.taxaFixaLocal},00 por turista</b> ou <b>${P.fundoPct}% do consumo</b>, <b>o que for de ${k.menor?"MENOR":"MAIOR"} valor</b>.</p>
+
+  <p><b>4. Margem de ${P.margemPct}% sobre os pacotes — a segunda fonte do fundo.</b> Além da retenção de ${P.fundoPct}% sobre os atrativos, o projeto prevê <b>cobrar ${P.margemPct}% a mais no valor de cada pacote vendido</b>. Esse acréscimo <u>não sai do bolso de nenhum parceiro</u> — é somado ao preço pago pelo turista, e nenhum parceiro recebe menos por causa dele.</p>
+  <p>Esse valor <b>entra no mesmo fundo dos fundadores</b>, junto com a retenção de ${P.fundoPct}%. Do fundo saem os gastos de implementação, divulgação e demais custos assumidos pelos organizadores; <b>o que sobrar é rateado entre os fundadores</b>. É a remuneração pelo trabalho de estruturar e operar o circuito — não pela condição de parceiro.</p>
+  <div class="warnbox" style="background:#EDF1EA;border-color:#9CB89C;color:#2B3A20">
+    <b>São duas entradas no mesmo fundo:</b> ${P.fundoPct}% retidos dos atrativos + ${P.margemPct}% acrescidos ao preço do pacote. Ser fundador significa dividir o que sobrar dessas duas fontes — e assumir os custos que saem delas.
+  </div>
+
+  <div class="lbl" style="margin-top:14px">Locais que cobram entrada — ${P.fundoPct}% sobre a entrada</div>
+  ${k.linhasE.map(x=>`<div class="dl"><span>${x[0]} <span class="s">entrada ${br2(x[1])}</span></span><b>${br2(x[2])}</b></div>`).join("")}
+  <div class="dl tot"><span>Subtotal</span><b>${br2(k.totE)}</b></div>
+
+  <div class="lbl" style="margin-top:14px">Locais sem entrada — ${k.menor?"o menor":"o maior"} entre R$ ${P.taxaFixaLocal} e ${P.fundoPct}% do consumo</div>
+  ${k.linhasC.map(x=>`<div class="dl"><span>${x[0]} <span class="s">consumo ${br2(x[1])} · ${P.fundoPct}% = ${br2(x[3])}</span></span><b>${br2(x[2])}</b></div>`).join("")}
+  <div class="dl tot"><span>Subtotal</span><b>${br2(k.totC)}</b></div>
+
+  <div class="dl tot" style="margin-top:10px"><span><b>Fundo dos fundadores por visitante</b></span><b>${br2(porVis)}</b></div>
+
+  <div class="lbl" style="margin-top:16px">Projeção anual — Fase 2 (${f2} visitantes/mês)</div>
+  <div class="dl"><span>Retenção dos locais (${P.fundoPct}%)</span><b>${br(fundoAno)}/ano</b></div>
+  <div class="dl"><span>Margem de ${P.margemPct}% sobre os pacotes vendidos</span><b>${br(margemAno)}/ano</b></div>
+  <div class="dl tot"><span><b>Total ao fundo dos fundadores</b></span><b>${br(fundoAno+margemAno)}/ano</b></div>
+  <div class="dl"><span>Por fundador, se dividido hoje entre ${FUND().length}</span><b>${br((fundoAno+margemAno)/FUND().length)}/ano</b></div>
+  <div class="dl"><span>Por fundador, se passar a ${FUND().length+1}</span><b>${br((fundoAno+margemAno)/(FUND().length+1))}/ano</b></div>
+
+  <div class="note" style="margin-top:12px">Valores antes dos gastos de implementação e divulgação, que saem deste mesmo fundo. São estimativas de referência, não aprovadas.</div>`;
+}
+
+function abrirBriefing(cid){
+  const c = COLABORADORES.find(x=>x.id===cid);
+  mo().innerHTML = `
+    <h3>${c.nome} — fundador(a) ou colaborador(a)?</h3>
+    <div class="mh">Leia o modelo de operação abaixo. Ao final, registre seu voto com justificativa.</div>
+    <div style="max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0">
+      ${htmlModeloOperacao()}
+    </div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Fechar</button>
+      <button class="btn b-sug" onclick="${EU&&ehFundador()?`abrirVotoColab('${cid}')`:`exigirLogin()`}">Li o modelo — votar agora</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+function abrirVotoColab(cid){
+  const c = COLABORADORES.find(x=>x.id===cid);
+  mo().innerHTML = `
+    <h3>Voto sobre ${c.nome}</h3>
+    <div class="mh">Votando como <b>${esc(EU?EU.nome:"")}</b> · maioria decide. A justificativa é obrigatória e <b>visível apenas aos fundadores</b>.</div>
+    <label>Seu voto</label>
+    <select id="cVoto">
+      <option value="aprovar">Aprovar — entra como fundador(a)</option>
+      <option value="rejeitar">Reprovar — permanece colaborador(a)</option>
+      <option value="adiar">Adiar — decidir depois</option>
+    </select>
+    <label>Justificativa do voto (obrigatória, visível só aos fundadores)</label>
+    <textarea id="cJust" style="min-height:80px" placeholder="Por que você está votando assim?"></textarea>
+    <label>Confirme sua senha para registrar o voto</label>
+    <input type="password" id="cSenha" placeholder="senha de ${esc(EU?EU.nome.split(" ")[0]:"")}">
+    <div class="hint">A senha é pedida a cada voto — assim ninguém vota no lugar de outro.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="abrirBriefing('${cid}')">Voltar ao modelo</button>
+      <button class="btn b-ok" onclick="confirmarVotoColab('${cid}')">Confirmar voto</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+function confirmarVotoColab(cid){
+  if(!EU || !ehFundador()) return alert("Entre no sistema como fundador para votar.");
+  const qid = EU.id, p = achaPessoa(qid);
+  const campo = document.getElementById("cSenha");
+  if(!campo || campo.value !== senhaDe(p)){
+    if(campo) campo.value="";
+    return alert("Senha incorreta. O voto não foi registrado.");
+  }
+  const just = document.getElementById("cJust").value.trim();
+  if(!just) return alert("A justificativa é obrigatória.");
+  const voto = document.getElementById("cVoto").value;
+  DECISOES[cid] = DECISOES[cid]||{votos:{}};
+  DECISOES[cid].votos[qid] = {d:voto, just, quando:Date.now(), nome:p.nome};
+  /* apura */
+  const v = DECISOES[cid].votos, total = FUND().length, maioria = Math.floor(total/2)+1;
+  const cnt = d => Object.values(v).filter(x=>x.d===d).length;
+  const c = COLABORADORES.find(x=>x.id===cid);
+  if(cnt("aprovar")>=maioria){ c.status = "aprovado_pendente"; delete DESCARTES["colab_"+cid]; }
+  else if(cnt("rejeitar")>=maioria){ c.status = "colaborador"; }
+  else if(cnt("adiar")>=maioria){ c.status = "avaliacao"; }
+  else if(Object.keys(v).length>=total){
+    alert("Votação empatada.\n\nNinguém fez maioria. Os votos foram zerados e a decisão precisa ser reavaliada — nada prossegue sem aprovar, reprovar ou adiar.");
+    DECISOES[cid].empates = [...(DECISOES[cid].empates||[]), {votos:{...v}, quando:Date.now()}];
+    DECISOES[cid].votos = {};
+  }
+  gravarConfig(); salvarLocal(); fechar(); render();
+}
+
+function confirmarFundador(cid){
+  const c = COLABORADORES.find(x=>x.id===cid);
+  if(!confirm(`Confirmar ${c.nome} como fundador(a)?\n\nA partir de agora ele(a) vota em todas as alterações e o quórum muda de ${FUND().length} para ${FUND().length+1} pessoas.`)) return;
+  c.status = "fundador";
+  gravarConfig(); salvarLocal(); render();
+  alert(`${c.nome} agora é fundador(a) e já pode votar.\nSenha de acesso: ${senhaDe(c)}`);
+}
+
+
+/* ============ EDIÇÃO DE TAREFAS ============ */
+function formTarefa(t, fase){
+  return `
+    <label>Ação / tarefa</label>
+    <input id="tAcao" value="${t?esc(t.acao):""}" placeholder="O que precisa ser feito">
+    <label>Responsável (quem)</label>
+    <input id="tResp" value="${t?esc(t.resp):""}" placeholder="Nome ou função">
+    <label>Prazo (como aparece no quadro)</label>
+    <input id="tPrazo" value="${t?esc(t.prazo):""}" placeholder="Ex.: 21/ago ou 2ª quinz.">
+    <label>Data (quando — usada pra marcar atraso)</label>
+    <input id="tData" type="date" value="${t?(t.data||""):""}">
+    <label>Onde (opcional)</label>
+    <input id="tOnde" value="${t?esc(t.onde||""):""}" placeholder="Local, se fizer diferença">
+    <label>Como (opcional)</label>
+    <textarea id="tComo" style="min-height:60px" placeholder="Observações de execução">${t?esc(t.como||""):""}</textarea>
+    <label>Status</label>
+    <select id="tStatus">
+      <option value="pendente" ${!t||t.status==="pendente"?"selected":""}>Pendente</option>
+      <option value="andamento" ${t&&t.status==="andamento"?"selected":""}>Em andamento</option>
+      <option value="concluida" ${t&&t.status==="concluida"?"selected":""}>Concluída</option>
+    </select>
+    <label>Seu nome (fica no histórico da tarefa)</label>
+    <input id="tQuem" value="${localStorage.getItem("meuNome")||""}" placeholder="Quem está fazendo esta alteração">`;
+}
+
+/* =================== ABA REGISTRO =================== */
+function viewRegistro(){
+  const ord = [...sugestoes].sort((a,b)=>(b.criado||0)-(a.criado||0));
+  const grupos = [["pend","Aguardando decisão"],["apr","Aprovadas — valem para o projeto"],
+                  ["adi","Adiadas"],["rej","Rejeitadas — arquivadas"]];
+  return `<div class="warnbox"><b>Registro de mudanças.</b> Tudo que foi proposto, quem propôs, quem decidiu e quando. Nada é apagado — o que é rejeitado fica arquivado aqui, com o motivo.</div>
+  ${grupos.map(([k,nome])=>{
+    const L = ord.filter(s=>statusDe(s)===k);
+    return `<div class="blk"><div class="blk-h"><h3>${nome} <span class="cnt ${L.length?"":"zero"}">${L.length}</span></h3></div>
+      <div class="blk-b">${L.length?L.map(s=>{
+        const b = BLOCOS().find(x=>x.id===s.bloco);
+        return `<div style="font-size:12px;color:var(--muted);margin-top:10px">${b?b.t:(s.chave?"Parâmetro":"—")} · ${new Date(s.criado).toLocaleDateString("pt-BR")}</div>`+cardSug(s);
+      }).join(""):`<div class="empty">Nada aqui ainda.</div>`}</div></div>`;
+  }).join("")}`;
+}
+
+/* =================== ABA PESSOAS =================== */
+function viewGente(){
+  /* Não identificado */
+  if(!EU){
+    return `<div class="blk"><div class="blk-h"><h3>Entre para continuar</h3></div><div class="blk-b">
+      <p>Esta área é pessoal. Identifique-se para alterar sua senha.</p>
+      <div class="no-print" style="margin-top:10px"><button class="btn b-sug" onclick="abrirLogin()">Entrar no sistema</button></div>
+      <div class="note">Para apenas sugerir alterações no projeto, não é preciso entrar.</div>
+    </div></div>`;
+  }
+
+  /* Bloco comum: trocar a própria senha */
+  const minhaSenha = `<div class="blk"><div class="blk-h"><h3>Minha senha</h3></div><div class="blk-b">
+    <div class="dl"><span><b>${esc(EU.nome)}</b><span class="s">${esc(EU.rep||"")}</span></span><b>${ehCoordenador()?"Coordenador e fundador":ehFundador()?"Fundador — vota":"Colaborador — ainda não vota"}</b></div>
+    <label>Senha atual</label><input type="password" id="pwAtual" placeholder="sua senha de hoje">
+    <label>Nova senha</label><input type="password" id="pwNova" placeholder="mínimo 6 caracteres">
+    <label>Repita a nova senha</label><input type="password" id="pwNova2" placeholder="digite de novo">
+    <div class="mrow no-print"><button class="btn b-ok" onclick="trocarMinhaSenha()">Alterar minha senha</button></div>
+    <div class="note">A senha identifica quem decidiu o quê. Ela não protege o sistema contra estranhos — qualquer pessoa com o link vê o conteúdo.</div>
+  </div></div>`;
+
+  /* Quem não é coordenador vê só isso */
+  if(!ehCoordenador()) return minhaSenha;
+
+  /* ===== Painel do coordenador ===== */
+  const linha = (p, papel) => `<div class="dl">
+    <span><b>${esc(p.nome)}</b><span class="s">${esc(p.rep&&p.rep!=="a definir"?p.rep:papel)}${SENHAS[p.id]?" · senha alterada":""}</span></span>
+    <b><span class="pwd">${esc(senhaDe(p))}</span>
+    <button class="btn b-out no-print" style="padding:2px 8px;margin-left:6px" onclick="redefinirSenha('${p.id}')">redefinir</button>
+    ${p.id!==COORD_ID?`<button class="btn b-out no-print" style="padding:2px 8px" onclick="excluirPessoa('${p.id}')">excluir</button>`:""}
+    </b></div>`;
+
+  const fundadores = FUND();
+  const naoVotam = COLABORADORES.filter(c=>c.status!=="fundador").concat(EXTRAS.filter(e=>e.papel!=="fundador"));
+
+  return minhaSenha + `
+  <div class="blk"><div class="blk-h"><h3>🔑 Pessoas e senhas — coordenador</h3></div><div class="blk-b">
+    <p>Você acumula <b>coordenador do sistema</b> e <b>fundador do projeto</b>. Esta lista é visível só para você — os demais veem apenas a própria troca de senha.</p>
+    <div class="lbl" style="margin-top:12px">Fundadores — votam nas decisões</div>
+    ${fundadores.map(f=>linha(f,"fundador")).join("")}
+    ${naoVotam.length?`<div class="lbl" style="margin-top:14px">Não votam ainda</div>
+      ${naoVotam.map(c=>linha(c, c.status==="avaliacao"?"em avaliação":c.status==="aprovado_pendente"?"aprovado, aguardando confirmação":"colaborador")).join("")}`:""}
+    <div class="mrow no-print" style="margin-top:14px"><button class="btn b-sug" onclick="abrirNovaPessoa()">＋ Incluir pessoa</button></div>
+    <div class="alert r" style="margin-top:14px"><span>⚠</span><span><b>Estas senhas são assinatura, não segurança</b>Elas ficam no código da página e quem tiver o link consegue lê-las com algum esforço. Servem para registrar <i>quem</i> decidiu o quê entre pessoas que confiam umas nas outras. Risco R9, na aba Riscos e Impactos.</span></div>
+  </div></div>
+
+  <div class="blk"><div class="blk-h"><h3>Quem aprova</h3></div><div class="blk-b">
+    <p>Maioria decide: <b>${Math.floor(FUND().length/2)+1} votos iguais entre os ${FUND().length} fundadores</b> para uma sugestão ser aprovada, adiada ou rejeitada. A senha é pedida a cada voto.</p>
+    <div class="note">Fundador pode votar na própria sugestão. Nesse caso o sistema marca "fundador · autor" no cartão, para ficar transparente.</div>
+  </div></div>
+
+  <div class="blk"><div class="blk-h"><h3>Como funciona, em quatro passos</h3></div><div class="blk-b">
+    <div class="dl"><span><b>1.</b> Alguém clica em <b>✎ Sugerir</b> no ponto que quer mudar</span></div>
+    <div class="dl"><span><b>2.</b> Escreve o que propõe e por quê</span></div>
+    <div class="dl"><span><b>3.</b> Os fundadores aprovam, adiam ou rejeitam — cada voto com senha</span></div>
+    <div class="dl"><span><b>4.</b> Com ${Math.floor(FUND().length/2)+1} votos iguais, a mudança passa a valer e entra no PDF</span></div>
+  </div></div>`;
+}
+
+/* ============ TROCA DE SENHA E GESTÃO DE PESSOAS ============ */
+async function trocarMinhaSenha(){
+  if(!EU) return alert("Entre no sistema primeiro.");
+  const p = achaPessoa(EU.id);
+  const atual = document.getElementById("pwAtual").value;
+  const nova  = document.getElementById("pwNova").value;
+  const nova2 = document.getElementById("pwNova2").value;
+  if(atual !== senhaDe(p)) return alert("A senha atual está incorreta.");
+  if(nova.length < 6) return alert("A nova senha precisa ter pelo menos 6 caracteres.");
+  if(nova !== nova2) return alert("As duas senhas novas não conferem.");
+  if(nova === atual) return alert("A nova senha é igual à atual.");
+  SENHAS[p.id] = nova;
+  await gravarConfig(); salvarLocal(); render();
+  alert("Senha alterada.\n\nUse a nova senha a partir de agora, inclusive para votar.");
+}
+
+async function redefinirSenha(id){
+  if(!ehCoordenador()) return alert("Só o coordenador pode redefinir a senha de outra pessoa.");
+  const p = achaPessoa(id); if(!p) return;
+  const nova = prompt(`Nova senha para ${p.nome}:\n\nMínimo 6 caracteres. Avise a pessoa depois.`);
+  if(nova===null) return;
+  if(String(nova).length < 6) return alert("A senha precisa ter pelo menos 6 caracteres.");
+  SENHAS[id] = String(nova);
+  await gravarConfig(); salvarLocal(); render();
+  alert(`Senha de ${p.nome} redefinida para: ${nova}`);
+}
+
+function abrirNovaPessoa(){
+  if(!ehCoordenador()) return alert("Só o coordenador pode incluir pessoas.");
+  mo().innerHTML = `
+    <h3>Incluir pessoa</h3>
+    <div class="mh">A pessoa entra com a senha definida aqui. Fundador vota nas decisões; colaborador apenas sugere.</div>
+    <label>Nome</label><input id="npNome" placeholder="Nome como aparece nas decisões">
+    <label>Representa (opcional)</label><input id="npRep" placeholder="Ex.: Laticínios Cocais">
+    <label>Papel</label>
+    <select id="npPapel">
+      <option value="colaborador">Colaborador — sugere, não vota</option>
+      <option value="fundador">Fundador — vota nas decisões</option>
+    </select>
+    <label>Senha inicial</label><input id="npSenha" placeholder="mínimo 6 caracteres">
+    <label>Confirme sua senha de coordenador</label>
+    <input type="password" id="npCoord" placeholder="sua senha">
+    <div class="hint">Incluir fundador muda o quórum: de ${FUND().length} para ${FUND().length+1} pessoas, e a maioria passa a ser ${Math.floor((FUND().length+1)/2)+1}.</div>
+    <div class="mrow">
+      <button class="btn b-out" onclick="fechar()">Cancelar</button>
+      <button class="btn b-ok" onclick="salvarNovaPessoa()">Incluir</button>
+    </div>`;
+  ov().classList.add("on");
+}
+
+async function salvarNovaPessoa(){
+  if(!ehCoordenador()) return alert("Só o coordenador pode incluir pessoas.");
+  const eu = achaPessoa(EU.id);
+  if(document.getElementById("npCoord").value !== senhaDe(eu)) return alert("Sua senha de coordenador está incorreta.");
+  const nome = document.getElementById("npNome").value.trim();
+  const rep  = document.getElementById("npRep").value.trim();
+  const papel= document.getElementById("npPapel").value;
+  const senha= document.getElementById("npSenha").value.trim();
+  if(!nome) return alert("Informe o nome.");
+  if(senha.length < 6) return alert("A senha inicial precisa ter pelo menos 6 caracteres.");
+  const base = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+  let id = base || ("p"+Date.now());
+  if(TODOS().some(x=>x.id===id)) id = id + Date.now().toString().slice(-4);
+  if(papel==="fundador" && !confirm(`Incluir ${nome} como FUNDADOR?\n\nO quórum passa de ${FUND().length} para ${FUND().length+1} pessoas.`)) return;
+  EXTRAS.push({id, nome, rep: rep||"a definir", senha, papel});
+  await gravarConfig(); salvarLocal(); fechar(); render();
+  alert(`${nome} incluído(a) como ${papel}.\nSenha: ${senha}`);
+}
+
+async function excluirPessoa(id){
+  if(!ehCoordenador()) return alert("Só o coordenador pode excluir pessoas.");
+  if(id === COORD_ID) return alert("O coordenador não pode excluir a si mesmo.");
+  const p = achaPessoa(id); if(!p) return;
+  const ehExtra = EXTRAS.some(e=>e.id===id);
+  if(!ehExtra) return alert(`${p.nome} faz parte da formação original do projeto e não pode ser excluído(a) pelo painel.\n\nMudanças na composição de fundadores passam por votação do grupo — é o que protege o registro das decisões já tomadas.`);
+  if(FUND().length<=3 && p.papel==="fundador") return alert("Não é possível ficar com menos de 3 fundadores.");
+  if(!confirm(`Excluir ${p.nome} definitivamente?\n\nOs votos já dados por essa pessoa permanecem no registro.`)) return;
+  EXTRAS = EXTRAS.filter(e=>e.id!==id);
+  delete SENHAS[id];
+  if(EU && EU.id===id) sair();
+  await gravarConfig(); salvarLocal(); render();
+  alert(`${p.nome} foi excluído(a).`);
+}
+
+/* =================== ADMIN =================== */
+function abrirAdmin(){
+  document.getElementById("mo").innerHTML = `
+    <h3>Painel do coordenador</h3>
+    <div class="mh">Versão atual da linha de base: <b>${VERSAO}</b> · ${MODO==="coleta"?"Modo Coleta":"Modo Controlado"}</div>
+    <label>Senha do coordenador</label>
+    <input type="password" id="aSenha" placeholder="senha">
+    <div class="mrow" style="flex-direction:column;gap:8px">
+      <button class="btn b-out b-full" onclick="admAcao('modo')">${MODO==="coleta"?"Passar para Modo Controlado":"Voltar para Modo Coleta"}</button>
+      <button class="btn b-out b-full" onclick="admAcao('versao')">Publicar nova linha de base (Versão ${VERSAO+1})</button>
+      <button class="btn b-out b-full" onclick="admAcao('backup')">⬇ Baixar backup de tudo</button>
+      <button class="btn b-out b-full" onclick="document.getElementById('imp').click()">⬆ Restaurar backup</button>
+      <input type="file" id="imp" style="display:none" accept=".json" onchange="restaurar(this)">
+      <button class="btn b-sug b-full" onclick="fechar()">Fechar</button>
+    </div>
+    <div class="hint" style="margin-top:12px"><b>Modo Coleta:</b> antes da linha de base, todo mundo sugere livremente.<br><b>Modo Controlado:</b> depois da reunião, toda mudança exige a decisão dos fundadores.</div>`;
+  ov().classList.add("on");
+}
+async function admAcao(a){
+  if(document.getElementById("aSenha").value !== senhaDe(achaPessoa(COORD_ID))) return alert("Senha incorreta.");
+  if(a==="modo"){ MODO = MODO==="coleta"?"controlado":"coleta"; await gravarConfig(); fechar(); }
+  if(a==="versao"){
+    const apr = sugestoes.filter(s=>statusDe(s)==="apr" && s.tipo==="numero" && !s.aplicado);
+    apr.forEach(s=>{ P[s.chave]=s.valor; s.aplicado=true; gravarSug(s); });
+    VERSAO++; await gravarConfig(); fechar();
+    alert(`Linha de base publicada: Versão ${VERSAO}. ${apr.length} alteração(ões) numérica(s) aplicada(s).`);
+  }
+  if(a==="backup"){
+    const blob = new Blob([JSON.stringify({sugestoes,params:P,versao:VERSAO,modo:MODO,quando:new Date().toISOString()},null,2)],{type:"application/json"});
+    const a2 = document.createElement("a");
+    a2.href = URL.createObjectURL(blob);
+    a2.download = `circuito-cocais-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a2.click();
+  }
+}
+function restaurar(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = async () => { try{
+    const d = JSON.parse(r.result);
+    if(d.params) P = {...P_DEF,...d.params};
+    if(d.versao) VERSAO = d.versao;
+    if(d.modo) MODO = d.modo;
+    if(d.sugestoes){ for(const s of d.sugestoes){ const {id,...rest}=s; await gravarSug(rest); } }
+    await gravarConfig(); fechar(); alert("Backup restaurado.");
+  }catch(e){ alert("Arquivo inválido."); } };
+  r.readAsText(f);
+}
+
+/* =================== PDF =================== */
+function gerarPDF(){
+  document.title = "Circuito de Cocais — " + (ABAS.find(a=>a.id===abaAtual)||{}).nome + " — v" + VERSAO;
+  window.print();
+  setTimeout(()=>document.title="Circuito Turístico de Cocais — Sistema de Gestão",800);
+}
+function gerarPDFGeral(){
+  const orig = abaAtual;
+  const conteudo = ABAS.filter(a=>!["param","reg","gente"].includes(a.id));
+  const m = document.getElementById("main");
+  m.innerHTML = conteudo.map(a=>{
+    const bl = BLOCOS().filter(b=>b.aba===a.id);
+    return `<h2 style="margin:22px 0 10px;font-size:22px;border-bottom:2px solid #333;padding-bottom:5px">${a.nome}</h2>` +
+      bl.map(b=>`<div class="blk"><div class="blk-h"><h3>${b.t}</h3></div><div class="blk-b">${b.h}
+        ${aprovadasDe(b.id).map(s=>boxAprovada(s)).join("")}</div></div>`).join("");
+  }).join("");
+  document.title = "Circuito Turístico de Cocais — Projeto Completo — v" + VERSAO;
+  window.print();
+  setTimeout(()=>{ document.title="Circuito Turístico de Cocais — Sistema de Gestão"; abaAtual=orig; render(); },900);
+}
+
+/* =================== START =================== */
+initDados().then(()=>{ restaurarSessao(); render(); });
+</script>
+</body>
+</html>
